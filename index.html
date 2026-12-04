@@ -874,6 +874,10 @@
                             <i class="fa-solid fa-floppy-disk"></i>
                             <span class="hidden sm:inline">Guardar Borrador</span>
                         </button>
+                        <button type="button" onclick="clearApplicationForm()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition flex items-center gap-1.5" title="Limpiar todos los campos para iniciar una nueva solicitud desde cero">
+                            <i class="fa-solid fa-broom"></i>
+                            <span class="hidden sm:inline">Limpiar Solicitud</span>
+                        </button>
                     </div>
 
                     <div class="flex items-center gap-2 flex-wrap">
@@ -3377,6 +3381,112 @@
             } catch (e) {
                 showToast('No se pudo guardar el borrador.', 'error');
             }
+        }
+
+        /**
+         * Limpia por completo todos los campos del Módulo de Solicitud (Pasos 1 a 4),
+         * elimina el borrador guardado y reinicia el resumen superior para capturar
+         * una solicitud nueva en cualquier momento.
+         */
+        function clearApplicationForm() {
+            // 1. Reiniciar contexto y banner superior
+            selectedApplicationContext = {
+                optionIndex: 0,
+                optionTitle: '',
+                productName: '',
+                clientName: '',
+                clientGender: 'Mujer',
+                ageStart: '',
+                ageRetire: 65,
+                saUdi: 0,
+                annualUdi: 0,
+                annualMxn: 0,
+                monthlyMxn: 0,
+                extraFirstYearMxn: 0,
+                hasBait: false,
+                hasBit: false,
+                hasBma: false,
+                advisorName: appState.advisor.name,
+                advisorPhone: appState.advisor.phone
+            };
+
+            document.getElementById('app-selected-summary').innerHTML = `
+                <div class="col-span-2 sm:col-span-4 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-file-circle-plus text-brandCyan-400 text-base"></i>
+                        <div>
+                            <p class="font-display font-extrabold text-xs text-white uppercase tracking-wide">Nueva Solicitud en Blanco</p>
+                            <p class="text-[10px] text-slate-300">Captura libre lista para llenar los datos de cualquier cliente y proyecto.</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-brandGold-400 shrink-0">Formulario limpio</span>
+                </div>
+            `;
+
+            // 2. Paso 1: Datos del Proyecto y Solicitante
+            const textIdsStep1 = [
+                'sol-proyecto', 'sol-opcion', 'sol-edad', 'sol-nombre',
+                'sol-email', 'sol-celular', 'sol-estatura', 'sol-peso',
+                'sol-ocupacion', 'sol-empresa', 'sol-antiguedad', 'sol-actividad-desc',
+                'sol-ingresos', 'sol-tin', 'sol-ppe-detalle'
+            ];
+            textIdsStep1.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            document.getElementById('sol-sexo').value = 'Mujer';
+            document.getElementById('sol-estado-civil').value = 'Soltero(a)';
+            document.getElementById('sol-origen-patrimonio').value = 'Sueldo / Salario';
+            setRadioValue('sol-us-citizen', 'No');
+            setRadioValue('sol-ppe', 'No');
+            toggleConditionalField('sol-tin-box', false);
+            toggleConditionalField('sol-ppe-box', false);
+
+            // 3. Paso 2: Cobranza y Fiscal
+            document.getElementById('sol-conducto').value = 'Cargo Automático';
+            document.getElementById('sol-forma-pago').value = 'Anual';
+            document.getElementById('sol-dia-cobro').value = 'Día 1';
+            document.getElementById('sol-banco').value = '';
+            document.getElementById('sol-tipo-tarjeta').value = 'Tarjeta de Crédito';
+            document.getElementById('sol-numero-cuenta').value = '';
+            document.getElementById('sol-vigencia-tarjeta').value = '';
+            document.getElementById('sol-titular-cuenta').value = '';
+            document.getElementById('sol-fiscal-tipo').value = 'No Deducible';
+            document.getElementById('sol-regimen').value = '';
+            document.getElementById('sol-cp-fiscal').value = '';
+            syncPaymentAccountLabels();
+
+            // 4. Paso 3: Cuestionario Completo (IX, X, XI y XII)
+            getAllQuestionCodes(true).forEach(code => {
+                const radioName = `q-${code.replace(/\./g, '_')}`;
+                setRadioValue(radioName, 'No');
+                const row = document.getElementById(`row-${radioName}`);
+                if (row) row.classList.remove('bg-amber-50/80');
+            });
+            if (document.getElementById('med-g-activo')) document.getElementById('med-g-activo').value = '';
+            if (document.getElementById('med-g-abandono')) document.getElementById('med-g-abandono').value = '';
+            if (document.getElementById('med-h-partos')) document.getElementById('med-h-partos').value = '0';
+            if (document.getElementById('med-h-cesareas')) document.getElementById('med-h-cesareas').value = '0';
+            if (document.getElementById('med-h-abortos')) document.getElementById('med-h-abortos').value = '0';
+            document.getElementById('med-detalle-texto').value = '';
+            syncGenderSections();
+            toggleHealthDetail();
+
+            // 5. Paso 4: Beneficiarios y Consentimientos
+            appState.beneficiaries = [
+                { nombre: '', fechaNacimiento: '', parentesco: 'Cónyuge', porcentaje: 100 }
+            ];
+            renderBeneficiariesList();
+            document.getElementById('sol-acepta-electronicos').checked = true;
+            document.getElementById('sol-acepta-pdf').checked = true;
+
+            // 6. Eliminar borrador previo en localStorage y volver al Paso 1
+            try {
+                localStorage.removeItem('ep_solicitudDraft');
+            } catch (e) {}
+
+            goToAppStep(1);
+            showToast('Solicitud limpiada. Lista para capturar un nuevo trámite.', 'info');
         }
 
         function loadApplicationDraftIfMatches(clientName) {
