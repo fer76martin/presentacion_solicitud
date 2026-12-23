@@ -222,6 +222,34 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Selector de Estilo Visual / Emocional -->
+                    <div class="pt-1">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-[11px] font-bold text-navy-900 uppercase tracking-wide">
+                                <i class="fa-solid fa-wand-magic-sparkles text-brandCyan-600 mr-1"></i>Estilo Visual y Emocional
+                            </label>
+                            <span class="text-[10px] font-semibold text-slate-400">Según perfil del cliente</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="theme-btn-familia" onclick="setVisualTheme('familia')" class="px-2.5 py-2 rounded-xl border text-left transition flex items-center gap-2 bg-navy-900 text-white border-navy-900 shadow-sm">
+                                <i class="fa-solid fa-people-roof text-brandCyan-400 text-xs"></i>
+                                <span class="text-[11px] font-bold leading-tight">Familia y Hogar</span>
+                            </button>
+                            <button type="button" id="theme-btn-retiro" onclick="setVisualTheme('retiro')" class="px-2.5 py-2 rounded-xl border text-left transition flex items-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:border-brandCyan-500">
+                                <i class="fa-solid fa-compass text-emerald-600 text-xs"></i>
+                                <span class="text-[11px] font-bold leading-tight">Retiro y Libertad</span>
+                            </button>
+                            <button type="button" id="theme-btn-patrimonio" onclick="setVisualTheme('patrimonio')" class="px-2.5 py-2 rounded-xl border text-left transition flex items-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:border-brandCyan-500">
+                                <i class="fa-solid fa-city text-brandGold-500 text-xs"></i>
+                                <span class="text-[11px] font-bold leading-tight">Éxito Patrimonial</span>
+                            </button>
+                            <button type="button" id="theme-btn-clasico" onclick="setVisualTheme('clasico')" class="px-2.5 py-2 rounded-xl border text-left transition flex items-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:border-brandCyan-500">
+                                <i class="fa-solid fa-briefcase text-slate-500 text-xs"></i>
+                                <span class="text-[11px] font-bold leading-tight">Clásico (Sin fotos)</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -354,7 +382,7 @@
                 </div>
             </section>
 
-            <!-- SECCIÓN 3: DATOS DEL ASESOR, BRANDING Y ENLACE DE CIERRE -->
+            <!-- SECCIÓN 3: DATOS DEL ASESOR Y BRANDING -->
             <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
@@ -400,26 +428,20 @@
                         </div>
                     </div>
 
-                    <!-- URL del sistema para el hipervínculo en el PDF -->
-                    <div class="bg-brandCyan-500/5 border border-brandCyan-500/25 rounded-xl p-3 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <label class="block text-[11px] font-bold text-navy-900">
-                                <i class="fa-solid fa-link text-brandCyan-600 mr-1"></i>URL del Sistema (para clic en PDF)
-                            </label>
-                            <span class="text-[10px] font-semibold text-brandCyan-600">Solo App Instalada</span>
+                    <!-- Configuración de Enlace PDF y PIN de Asesor -->
+                    <div class="grid grid-cols-3 gap-2.5 pt-1">
+                        <div class="col-span-2">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">URL del Sistema (para clic en PDF)</label>
+                            <input type="url" id="adv-app-url" placeholder="https://tu-usuario.github.io/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateAdvisorState()">
                         </div>
-                        <input type="url" id="adv-app-url" placeholder="Se detecta automáticamente al alojarse en web" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateAdvisorState()">
-                        <div class="grid grid-cols-2 gap-2 items-center pt-0.5">
-                            <label class="text-[11px] font-bold text-navy-900">PIN Respaldo Asesor:</label>
-                            <input type="password" id="adv-pin" maxlength="8" placeholder="Ej. 1856" class="w-full px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold tracking-widest text-center focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateAdvisorState()">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">PIN Asesor</label>
+                            <input type="text" id="adv-pin" maxlength="8" placeholder="1856" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-center tracking-widest focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateAdvisorState()">
                         </div>
-                        <p class="text-[10px] text-slate-500 leading-snug">
-                            Al dar clic en el PDF: si se abre desde tu <strong>App instalada</strong> entra directo a la Solicitud. Si lo abre un cliente en navegador normal, verá una pantalla de confirmación para contactarte por WhatsApp (sin acceso a captura).
-                        </p>
                     </div>
 
                     <!-- Carga de Foto del Asesor y Logo Propio -->
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
                         <div class="flex flex-col gap-1.5">
                             <label class="cursor-pointer flex flex-col items-center justify-center p-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-brandCyan-500 hover:bg-slate-50 transition text-center">
                                 <div id="thumb-advisor-photo" class="mb-1 flex items-center justify-center">
@@ -520,11 +542,11 @@
                         </button>
                         <button type="button" id="app-step-btn-2" onclick="goToAppStep(2)" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-600 border border-slate-200 hover:border-navy-900">
                             <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">2</span>
-                            <span class="truncate">Pago y Cobranza</span>
+                            <span class="truncate">Salud y Riesgo</span>
                         </button>
                         <button type="button" id="app-step-btn-3" onclick="goToAppStep(3)" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-600 border border-slate-200 hover:border-navy-900">
                             <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">3</span>
-                            <span class="truncate">Salud y Riesgo</span>
+                            <span class="truncate">Pago y Cobranza</span>
                         </button>
                         <button type="button" id="app-step-btn-4" onclick="goToAppStep(4)" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-600 border border-slate-200 hover:border-navy-900">
                             <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">4</span>
@@ -683,8 +705,49 @@
                         </div>
                     </div>
 
-                    <!-- PASO 2: COBRANZA Y FORMA DE PAGO -->
+                    <!-- PASO 2: PERFIL DE RIESGO Y CUESTIONARIO MÉDICO COMPLETO -->
                     <div id="app-step-2" class="hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between border-b border-slate-100 pb-2 gap-2">
+                            <div>
+                                <h3 class="font-display font-extrabold text-sm text-navy-900 uppercase tracking-wide">
+                                    IX, X, XI y XII. Cuestionario de Riesgo, Médico Completo y Otros Seguros
+                                </h3>
+                                <p class="text-[11px] text-slate-500">Todas las preguntas oficiales sin omisiones. Por defecto están en "No" para agilizar tu captura.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                    <span>Sexo:</span>
+                                    <select id="med-sexo-quick" onchange="syncGenderFromStep3(this.value)" class="bg-transparent font-bold text-brandCyan-600 outline-none cursor-pointer">
+                                        <option value="Mujer">Mujer (incluye H e I)</option>
+                                        <option value="Hombre">Hombre</option>
+                                    </select>
+                                </label>
+                                <button type="button" onclick="markAllHealthNo()" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span>Marcar todo en "No"</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Contenedor dinámico con TODAS las preguntas del formato oficial -->
+                        <div id="full-questionnaire-container" class="space-y-4">
+                            <!-- Se renderiza dinámicamente desde QUESTIONNAIRE_SECTIONS -->
+                        </div>
+
+                        <!-- Cuadro de detalle condicional si alguna respuesta fue "Sí" -->
+                        <div id="med-detalle-wrapper" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="block text-xs font-bold text-amber-900">
+                                    <i class="fa-solid fa-notes-medical mr-1"></i>Detalle de respuestas afirmativas (fechas, diagnóstico, resultados, evolución y estado actual):
+                                </label>
+                                <span id="med-yes-codes-badge" class="text-[10px] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full"></span>
+                            </div>
+                            <textarea id="med-detalle-texto" rows="4" placeholder="Indica la clave de pregunta (ej. X.A.5), fecha de inicio, diagnóstico, tratamiento y estado actual..." class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: COBRANZA Y FORMA DE PAGO -->
+                    <div id="app-step-3" class="hidden space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                             <h3 class="font-display font-extrabold text-sm text-navy-900 uppercase tracking-wide">
                                 II. Información de Cobranza y Deducibilidad
@@ -786,47 +849,6 @@
                                     <input type="text" id="sol-cp-fiscal" placeholder="Ej. 97000" maxlength="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium outline-none">
                                 </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- PASO 3: PERFIL DE RIESGO Y CUESTIONARIO MÉDICO COMPLETO -->
-                    <div id="app-step-3" class="hidden space-y-4">
-                        <div class="flex flex-wrap items-center justify-between border-b border-slate-100 pb-2 gap-2">
-                            <div>
-                                <h3 class="font-display font-extrabold text-sm text-navy-900 uppercase tracking-wide">
-                                    IX, X, XI y XII. Cuestionario de Riesgo, Médico Completo y Otros Seguros
-                                </h3>
-                                <p class="text-[11px] text-slate-500">Todas las preguntas oficiales sin omisiones. Por defecto están en "No" para agilizar tu captura.</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-lg">
-                                    <span>Sexo:</span>
-                                    <select id="med-sexo-quick" onchange="syncGenderFromStep3(this.value)" class="bg-transparent font-bold text-brandCyan-600 outline-none cursor-pointer">
-                                        <option value="Mujer">Mujer (incluye H e I)</option>
-                                        <option value="Hombre">Hombre</option>
-                                    </select>
-                                </label>
-                                <button type="button" onclick="markAllHealthNo()" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-check-double"></i>
-                                    <span>Marcar todo en "No"</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Contenedor dinámico con TODAS las preguntas del formato oficial -->
-                        <div id="full-questionnaire-container" class="space-y-4">
-                            <!-- Se renderiza dinámicamente desde QUESTIONNAIRE_SECTIONS -->
-                        </div>
-
-                        <!-- Cuadro de detalle condicional si alguna respuesta fue "Sí" -->
-                        <div id="med-detalle-wrapper" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <label class="block text-xs font-bold text-amber-900">
-                                    <i class="fa-solid fa-notes-medical mr-1"></i>Detalle de respuestas afirmativas (fechas, diagnóstico, resultados, evolución y estado actual):
-                                </label>
-                                <span id="med-yes-codes-badge" class="text-[10px] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full"></span>
-                            </div>
-                            <textarea id="med-detalle-texto" rows="4" placeholder="Indica la clave de pregunta (ej. X.A.5), fecha de inicio, diagnóstico, tratamiento y estado actual..." class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
                         </div>
                     </div>
 
@@ -990,6 +1012,7 @@
             ageRetire: 65,
             udiBase: 8.95,
             udiGrowthRate: 4.5,
+            visualTheme: 'familia',
             advisor: {
                 name: 'Alejandra Saucedo Vilchis',
                 role: 'Asesor Patrimonial',
@@ -1585,45 +1608,119 @@
             document.getElementById('input-age-retire').value = appState.ageRetire;
             document.getElementById('input-udi-base').value = appState.udiBase;
             document.getElementById('input-udi-growth').value = appState.udiGrowthRate;
+            updateVisualThemeButtons();
+        }
+
+        // =========================================================================
+        // 4.5. TEMAS VISUALES Y EMOCIONALES (FOTOGRAFÍA EDITORIAL CON CORS)
+        // =========================================================================
+
+        const VISUAL_THEMES = {
+            familia: {
+                label: 'Familia y Hogar',
+                coverBg: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=80',
+                benefitsImg: 'https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=800&q=80',
+                benefitsCaption: 'Proteger a quienes amas hoy es el mayor acto de tranquilidad.',
+                udiBg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+                retireCardBg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+                closingBg: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80'
+            },
+            retiro: {
+                label: 'Retiro y Libertad',
+                coverBg: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80',
+                benefitsImg: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
+                benefitsCaption: 'Diseña hoy la libertad para vivir tu retiro exactamente como lo sueñas.',
+                udiBg: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
+                retireCardBg: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80',
+                closingBg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80'
+            },
+            patrimonio: {
+                label: 'Éxito Patrimonial',
+                coverBg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+                benefitsImg: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
+                benefitsCaption: 'Construye un legado sólido que respalde cada una de tus metas.',
+                udiBg: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+                retireCardBg: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+                closingBg: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'
+            },
+            clasico: {
+                label: 'Clásico Ejecutivo',
+                coverBg: '',
+                benefitsImg: '',
+                benefitsCaption: 'El futuro financiero no se improvisa, se diseña con estrategia.',
+                udiBg: '',
+                retireCardBg: '',
+                closingBg: ''
+            }
+        };
+
+        function getActiveVisualTheme() {
+            return VISUAL_THEMES[appState.visualTheme] || VISUAL_THEMES.familia;
+        }
+
+        function setVisualTheme(themeKey) {
+            if (!VISUAL_THEMES[themeKey]) return;
+            appState.visualTheme = themeKey;
+            updateVisualThemeButtons();
+            renderAllSlides();
+            showToast(`Estilo visual cambiado a: ${VISUAL_THEMES[themeKey].label}`, 'info');
+        }
+
+        function updateVisualThemeButtons() {
+            const keys = ['familia', 'retiro', 'patrimonio', 'clasico'];
+            keys.forEach(k => {
+                const btn = document.getElementById(`theme-btn-${k}`);
+                if (!btn) return;
+                if (k === appState.visualTheme) {
+                    btn.className = 'px-2.5 py-2 rounded-xl border text-left transition flex items-center gap-2 bg-navy-900 text-white border-navy-900 shadow-sm';
+                } else {
+                    btn.className = 'px-2.5 py-2 rounded-xl border text-left transition flex items-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:border-brandCyan-500';
+                }
+            });
         }
 
         function syncOptionInputsFromState() {
             const opt = appState.options[activeOptionIndex];
-            document.getElementById('pdf-upload-title').textContent = `Subir PDF para Opción ${activeOptionIndex + 1}`;
-            document.getElementById('pdf-upload-filename').textContent = opt.filename
-                ? `Cargado: ${opt.filename}`
-                : 'Ningún PDF cargado aún';
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
 
-            document.getElementById('opt-sa-udi').value = opt.saUdi;
-            document.getElementById('opt-annual-udi').value = opt.annualUdi;
-            document.getElementById('opt-mid-udi').value = opt.midFundUdi;
-            document.getElementById('opt-mid-year').value = opt.midPolicyYear;
-            document.getElementById('opt-retire-udi').value = opt.retireFundUdi;
-            document.getElementById('opt-retire-year').value = opt.retirePolicyYear;
-            document.getElementById('opt-extra-mxn').value = opt.extraFirstYearMxn;
-            document.getElementById('opt-show-vitalicia').checked = !!opt.showRentaVitalicia;
-            document.getElementById('opt-renta-udi').value = opt.rentaMensualUdi || 0;
-            document.getElementById('opt-has-bait').checked = !!opt.hasBait;
-            document.getElementById('opt-has-bit').checked = !!opt.hasBit;
-            document.getElementById('opt-has-bma').checked = !!opt.hasBma;
+            const titleEl = document.getElementById('pdf-upload-title');
+            if (titleEl) titleEl.textContent = `Subir PDF para Opción ${activeOptionIndex + 1}`;
+            const fileEl = document.getElementById('pdf-upload-filename');
+            if (fileEl) fileEl.textContent = opt.filename ? `Cargado: ${opt.filename}` : 'Ningún PDF cargado aún';
+
+            setVal('opt-sa-udi', opt.saUdi);
+            setVal('opt-annual-udi', opt.annualUdi);
+            setVal('opt-mid-udi', opt.midFundUdi);
+            setVal('opt-mid-year', opt.midPolicyYear);
+            setVal('opt-retire-udi', opt.retireFundUdi);
+            setVal('opt-retire-year', opt.retirePolicyYear);
+            setVal('opt-extra-mxn', opt.extraFirstYearMxn);
+            setChk('opt-show-vitalicia', opt.showRentaVitalicia);
+            setVal('opt-renta-udi', opt.rentaMensualUdi || 0);
+            setChk('opt-has-bait', opt.hasBait);
+            setChk('opt-has-bit', opt.hasBit);
+            setChk('opt-has-bma', opt.hasBma);
 
             const dot = document.getElementById('opt-sync-dot');
             const status = document.getElementById('opt-sync-status');
             const btnPull = document.getElementById('btn-pull-opt-pdf');
 
-            if (opt.pdfData) {
-                btnPull.disabled = false;
-                if (opt.isManualOverride) {
-                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
-                    status.textContent = 'Editado manual (PDF disponible)';
+            if (dot && status && btnPull) {
+                if (opt.pdfData) {
+                    btnPull.disabled = false;
+                    if (opt.isManualOverride) {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+                        status.textContent = 'Editado manual (PDF disponible)';
+                    } else {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+                        status.textContent = 'Sincronizado con PDF';
+                    }
                 } else {
-                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
-                    status.textContent = 'Sincronizado con PDF';
+                    btnPull.disabled = true;
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0';
+                    status.textContent = opt.isManualOverride ? 'Editado manual (sin PDF)' : 'Sin PDF cargado';
                 }
-            } else {
-                btnPull.disabled = true;
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0';
-                status.textContent = opt.isManualOverride ? 'Editado manual (sin PDF)' : 'Sin PDF cargado';
             }
         }
 
@@ -1632,12 +1729,12 @@
             const prevAgeMid = appState.ageMid;
             const prevAgeRetire = appState.ageRetire;
 
-            appState.clientName = document.getElementById('input-client-name').value;
-            appState.ageStart = parseInt(document.getElementById('input-age-start').value, 10) || 0;
-            appState.ageMid = parseInt(document.getElementById('input-age-mid').value, 10) || 0;
-            appState.ageRetire = parseInt(document.getElementById('input-age-retire').value, 10) || 0;
-            appState.udiBase = parseFloat(document.getElementById('input-udi-base').value) || 8.95;
-            appState.udiGrowthRate = parseFloat(document.getElementById('input-udi-growth').value) || 4.5;
+            appState.clientName = document.getElementById('input-client-name')?.value || '';
+            appState.ageStart = parseInt(document.getElementById('input-age-start')?.value, 10) || 0;
+            appState.ageMid = parseInt(document.getElementById('input-age-mid')?.value, 10) || 0;
+            appState.ageRetire = parseInt(document.getElementById('input-age-retire')?.value, 10) || 0;
+            appState.udiBase = parseFloat(document.getElementById('input-udi-base')?.value) || 8.95;
+            appState.udiGrowthRate = parseFloat(document.getElementById('input-udi-growth')?.value) || 4.5;
 
             const ageStartChanged = appState.ageStart !== prevAgeStart;
             const ageMidChanged = appState.ageMid !== prevAgeMid;
@@ -1750,27 +1847,29 @@
         }
 
         function syncAdvisorInputsFromState() {
-            document.getElementById('adv-name').value = appState.advisor.name;
-            document.getElementById('adv-role').value = appState.advisor.role;
-            document.getElementById('adv-phone').value = appState.advisor.phone;
-            document.getElementById('adv-email').value = appState.advisor.email;
-            document.getElementById('adv-social').value = appState.advisor.social;
-            document.getElementById('adv-agency').value = appState.advisor.agency;
-            document.getElementById('adv-year').value = appState.advisor.year;
-            document.getElementById('adv-app-url').value = appState.advisor.appBaseUrl || '';
-            document.getElementById('adv-pin').value = appState.advisor.advisorPin || '1856';
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            setVal('adv-name', appState.advisor.name);
+            setVal('adv-role', appState.advisor.role);
+            setVal('adv-phone', appState.advisor.phone);
+            setVal('adv-email', appState.advisor.email);
+            setVal('adv-social', appState.advisor.social);
+            setVal('adv-agency', appState.advisor.agency);
+            setVal('adv-year', appState.advisor.year);
+            setVal('adv-app-url', appState.advisor.appBaseUrl || '');
+            setVal('adv-pin', appState.advisor.advisorPin || '1856');
         }
 
         function updateAdvisorState() {
-            appState.advisor.name = document.getElementById('adv-name').value;
-            appState.advisor.role = document.getElementById('adv-role').value;
-            appState.advisor.phone = document.getElementById('adv-phone').value;
-            appState.advisor.email = document.getElementById('adv-email').value;
-            appState.advisor.social = document.getElementById('adv-social').value;
-            appState.advisor.agency = document.getElementById('adv-agency').value;
-            appState.advisor.year = document.getElementById('adv-year').value;
-            appState.advisor.appBaseUrl = document.getElementById('adv-app-url').value.trim();
-            appState.advisor.advisorPin = document.getElementById('adv-pin').value.trim() || '1856';
+            const getVal = (id, fallback = '') => document.getElementById(id)?.value ?? fallback;
+            appState.advisor.name = getVal('adv-name');
+            appState.advisor.role = getVal('adv-role');
+            appState.advisor.phone = getVal('adv-phone');
+            appState.advisor.email = getVal('adv-email');
+            appState.advisor.social = getVal('adv-social');
+            appState.advisor.agency = getVal('adv-agency');
+            appState.advisor.year = getVal('adv-year');
+            appState.advisor.appBaseUrl = getVal('adv-app-url').trim();
+            appState.advisor.advisorPin = getVal('adv-pin', '1856').trim() || '1856';
             saveAdvisorToStorage();
             renderAllSlides();
         }
@@ -2123,6 +2222,7 @@
 
             const hasExtra = (parseFloat(opt.extraFirstYearMxn) || 0) > 0;
             const adv = appState.advisor;
+            const theme = getActiveVisualTheme();
 
             return `
                 <div class="w-full h-full bg-white flex flex-col justify-between relative overflow-hidden">
@@ -2193,17 +2293,23 @@
                                         <span class="font-display font-black text-xl leading-none">${appState.ageRetire || '--'}</span>
                                         <span class="text-[8px] uppercase tracking-wider text-emerald-100 font-bold leading-none mt-1">AÑOS</span>
                                     </div>
-                                    <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-3 w-full min-h-[112px] flex flex-col justify-center shadow-lg">
-                                        <p class="font-display font-extrabold text-xs text-brandGold-400 uppercase tracking-wide">FONDO DE RETIRO</p>
-                                        <p class="font-display font-bold text-sm text-brandCyan-400 mt-1">${formatNumber(opt.retireFundUdi)} UDIS</p>
-                                        <p class="font-display font-black text-xl text-white tracking-tight mt-0.5">${formatCurrency(retireFundMxn)} <span class="text-[10px] font-bold text-slate-300">PESOS</span></p>
-                                        <p class="text-[9px] text-slate-300 mt-1">Proyección año ${opt.retirePolicyYear} (UDI $${udiRetire.toFixed(2)})</p>
-                                        ${showVitalicia ? `
-                                            <div class="mt-1.5 pt-1.5 border-t border-white/15">
-                                                <p class="text-[9px] font-bold text-emerald-300 uppercase leading-tight">Renta Vitalicia (65 años)</p>
-                                                <p class="font-display font-extrabold text-[11px] text-white leading-tight mt-0.5">${formatNumber(rentaMensualUdi)} UDIS <span class="text-white/40">|</span> <span class="text-brandGold-400">${formatCurrency(rentaMensualMxn)}/mes</span></p>
-                                            </div>
+                                    <div class="relative overflow-hidden bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-3 w-full min-h-[112px] flex flex-col justify-center shadow-lg">
+                                        ${theme.retireCardBg ? `
+                                            <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image: url('${theme.retireCardBg}');"></div>
+                                            <div class="absolute inset-0 bg-gradient-to-br from-navy-950/85 via-navy-900/80 to-navy-800/85"></div>
                                         ` : ''}
+                                        <div class="relative z-10">
+                                            <p class="font-display font-extrabold text-xs text-brandGold-400 uppercase tracking-wide">FONDO DE RETIRO</p>
+                                            <p class="font-display font-bold text-sm text-brandCyan-400 mt-1">${formatNumber(opt.retireFundUdi)} UDIS</p>
+                                            <p class="font-display font-black text-xl text-white tracking-tight mt-0.5">${formatCurrency(retireFundMxn)} <span class="text-[10px] font-bold text-slate-300">PESOS</span></p>
+                                            <p class="text-[9px] text-slate-300 mt-1">Proyección año ${opt.retirePolicyYear} (UDI $${udiRetire.toFixed(2)})</p>
+                                            ${showVitalicia ? `
+                                                <div class="mt-1.5 pt-1.5 border-t border-white/15">
+                                                    <p class="text-[9px] font-bold text-emerald-300 uppercase leading-tight">Renta Vitalicia (65 años)</p>
+                                                    <p class="font-display font-extrabold text-[11px] text-white leading-tight mt-0.5">${formatNumber(rentaMensualUdi)} UDIS <span class="text-white/40">|</span> <span class="text-brandGold-400">${formatCurrency(rentaMensualMxn)}/mes</span></p>
+                                                </div>
+                                            ` : ''}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2298,6 +2404,7 @@
         function renderAllSlides() {
             const container = document.getElementById('slides-preview-container');
             const adv = appState.advisor;
+            const theme = getActiveVisualTheme();
             const udi10 = getProjectedUdiValue(10);
             const udi20 = getProjectedUdiValue(20);
             const udi30 = getProjectedUdiValue(30);
@@ -2306,8 +2413,13 @@
                 // DIAPOSITIVA 1: PORTADA
                 `
                 <div class="w-full h-full bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white flex flex-col justify-between relative overflow-hidden">
-                    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brandCyan-500/15 blur-2xl"></div>
-                    <div class="absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-brandCyan-400/10 blur-2xl"></div>
+                    ${theme.coverBg ? `
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('${theme.coverBg}');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-900/85 to-navy-950/75"></div>
+                    ` : `
+                        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brandCyan-500/15 blur-2xl"></div>
+                        <div class="absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-brandCyan-400/10 blur-2xl"></div>
+                    `}
 
                     <div class="flex-1 grid grid-cols-12 items-center px-14 gap-10 relative z-10">
                         <div class="col-span-5 flex flex-col items-center justify-center">
@@ -2430,7 +2542,7 @@
                 <div class="w-full h-full bg-white flex flex-col justify-between relative overflow-hidden">
                     <div class="h-2 w-full bg-gradient-to-r from-navy-950 via-brandCyan-500 to-navy-900"></div>
 
-                    <div class="px-12 pt-7 pb-3 border-b border-slate-100 flex items-center justify-between">
+                    <div class="px-12 pt-6 pb-3 border-b border-slate-100 flex items-center justify-between">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-brandCyan-600">¿Por qué un Proyecto de Vida?</span>
                             <h2 class="font-display font-black text-3xl text-navy-900">BENEFICIOS CLAVE</h2>
@@ -2440,39 +2552,93 @@
                         </div>
                     </div>
 
-                    <div class="px-12 py-5 flex-1 grid grid-cols-2 gap-5 items-center">
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex gap-4 items-start h-full">
-                            <div class="w-14 h-14 rounded-2xl bg-navy-900 text-brandCyan-400 font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">01</span></div>
-                            <div>
-                                <h3 class="font-display font-bold text-base text-navy-900 mb-1">Disciplina para tu retiro</h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">Un seguro de vida con ahorro te permite construir tu retiro con disciplina, constancia y metas claras desde hoy.</p>
+                    ${theme.benefitsImg ? `
+                        <div class="px-10 py-4 flex-1 grid grid-cols-12 gap-5 items-stretch">
+                            <!-- Columna Izquierda: Fotografía Emocional Editorial -->
+                            <div class="col-span-4 relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 flex flex-col justify-end">
+                                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('${theme.benefitsImg}');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-900/40 to-transparent"></div>
+                                <div class="relative z-10 p-5 text-white">
+                                    <div class="w-8 h-1 bg-brandGold-400 rounded-full mb-2.5"></div>
+                                    <p class="font-display font-bold text-sm leading-snug">
+                                        "${escapeHtml(theme.benefitsCaption)}"
+                                    </p>
+                                    <p class="text-[10px] text-brandCyan-400 font-semibold uppercase tracking-wider mt-2">
+                                        Tranquilidad hoy y mañana
+                                    </p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex gap-4 items-start h-full">
-                            <div class="w-14 h-14 rounded-2xl bg-brandCyan-500 text-white font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">02</span></div>
-                            <div>
-                                <h3 class="font-display font-bold text-base text-navy-900 mb-1">Protección que trasciende el tiempo</h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">Proteges a tu familia hoy ante cualquier imprevisto mientras aseguras tu tranquilidad y libertad financiera mañana.</p>
-                            </div>
-                        </div>
+                            <!-- Columna Derecha: 4 Pilares Patrimoniales -->
+                            <div class="col-span-8 grid grid-cols-2 gap-4">
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex gap-3.5 items-start">
+                                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-brandCyan-400 font-display font-black text-lg flex items-center justify-center shrink-0 shadow-sm"><span class="leading-none">01</span></div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-navy-900 mb-1">Disciplina para tu retiro</h3>
+                                        <p class="text-[11px] text-slate-600 leading-relaxed">Construye tu retiro con disciplina, constancia y metas claras desde hoy.</p>
+                                    </div>
+                                </div>
 
-                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex gap-4 items-start h-full">
-                            <div class="w-14 h-14 rounded-2xl bg-brandCyan-600 text-white font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">03</span></div>
-                            <div>
-                                <h3 class="font-display font-bold text-base text-navy-900 mb-1">Crecimiento y protección de tu dinero</h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">Tu ahorro crece de forma ordenada, blindado contra la inflación y respaldado a largo plazo.</p>
-                            </div>
-                        </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex gap-3.5 items-start">
+                                    <div class="w-11 h-11 rounded-xl bg-brandCyan-500 text-white font-display font-black text-lg flex items-center justify-center shrink-0 shadow-sm"><span class="leading-none">02</span></div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-navy-900 mb-1">Protección que trasciende</h3>
+                                        <p class="text-[11px] text-slate-600 leading-relaxed">Proteges a tu familia ante cualquier imprevisto mientras aseguras tu libertad futura.</p>
+                                    </div>
+                                </div>
 
-                        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5 flex gap-4 items-start h-full shadow-lg">
-                            <div class="w-14 h-14 rounded-2xl bg-brandGold-400 text-navy-950 font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">04</span></div>
-                            <div>
-                                <h3 class="font-display font-bold text-base text-white mb-1">Con la mejor compañía de México</h3>
-                                <p class="text-xs text-slate-300 leading-relaxed">Respaldado por <strong class="text-brandCyan-400">Seguros Monterrey New York Life</strong>, con más de 180 años de solidez en el mercado mundial.</p>
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex gap-3.5 items-start">
+                                    <div class="w-11 h-11 rounded-xl bg-brandCyan-600 text-white font-display font-black text-lg flex items-center justify-center shrink-0 shadow-sm"><span class="leading-none">03</span></div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-navy-900 mb-1">Crecimiento blindado</h3>
+                                        <p class="text-[11px] text-slate-600 leading-relaxed">Tu ahorro crece de forma ordenada, protegido contra la inflación a largo plazo.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-4 flex gap-3.5 items-start shadow-md">
+                                    <div class="w-11 h-11 rounded-xl bg-brandGold-400 text-navy-950 font-display font-black text-lg flex items-center justify-center shrink-0 shadow-sm"><span class="leading-none">04</span></div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-white mb-1">La mejor compañía</h3>
+                                        <p class="text-[11px] text-slate-300 leading-relaxed">Respaldado por <strong class="text-brandCyan-400">Seguros Monterrey New York Life</strong>, +180 años de solidez.</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    ` : `
+                        <div class="px-12 py-5 flex-1 grid grid-cols-2 gap-5 items-center">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex gap-4 items-start h-full">
+                                <div class="w-14 h-14 rounded-2xl bg-navy-900 text-brandCyan-400 font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">01</span></div>
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-navy-900 mb-1">Disciplina para tu retiro</h3>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Un seguro de vida con ahorro te permite construir tu retiro con disciplina, constancia y metas claras desde hoy.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex gap-4 items-start h-full">
+                                <div class="w-14 h-14 rounded-2xl bg-brandCyan-500 text-white font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">02</span></div>
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-navy-900 mb-1">Protección que trasciende el tiempo</h3>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Proteges a tu familia hoy ante cualquier imprevisto mientras aseguras tu tranquilidad y libertad financiera mañana.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex gap-4 items-start h-full">
+                                <div class="w-14 h-14 rounded-2xl bg-brandCyan-600 text-white font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">03</span></div>
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-navy-900 mb-1">Crecimiento y protección de tu dinero</h3>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Tu ahorro crece de forma ordenada, blindado contra la inflación y respaldado a largo plazo.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5 flex gap-4 items-start h-full shadow-lg">
+                                <div class="w-14 h-14 rounded-2xl bg-brandGold-400 text-navy-950 font-display font-black text-2xl flex items-center justify-center shrink-0 shadow-md"><span class="leading-none">04</span></div>
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-white mb-1">Con la mejor compañía de México</h3>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Respaldado por <strong class="text-brandCyan-400">Seguros Monterrey New York Life</strong>, con más de 180 años de solidez en el mercado mundial.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `}
 
                     <div class="px-12 py-3 bg-navy-950 text-white flex items-center justify-between text-[11px]">
                         <span class="font-semibold text-brandCyan-400">${escapeHtml(adv.year)} | Proyecto de Vida</span>
@@ -2484,7 +2650,11 @@
                 // DIAPOSITIVA 4: ¿POR QUÉ CONSIDERAR LA UDI?
                 `
                 <div class="w-full h-full bg-navy-950 text-white flex flex-col justify-between relative overflow-hidden">
-                    <div class="px-12 pt-7 pb-3 border-b border-white/10 flex items-center justify-between">
+                    ${theme.udiBg ? `
+                        <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('${theme.udiBg}');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-navy-950/92 via-navy-950/88 to-navy-900/92"></div>
+                    ` : ''}
+                    <div class="px-12 pt-7 pb-3 border-b border-white/10 flex items-center justify-between relative z-10">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-brandGold-400">Blinda tu Poder Adquisitivo</span>
                             <h2 class="font-display font-black text-3xl text-white">¿POR QUÉ CONSIDERAR LA UDI?</h2>
@@ -2494,7 +2664,8 @@
                         </div>
                     </div>
 
-                    <div class="px-12 py-5 flex-1 grid grid-cols-12 gap-8 items-center">
+                    <div class="px-12 py-5 flex-1 grid grid-cols-12 gap-8 items-center relative z-10">
+                        <!-- Moneda UDI y Proyección -->
                         <div class="col-span-5 flex flex-col items-center">
                             <div class="bg-white/5 border border-white/10 rounded-[32px] p-5 flex flex-col items-center w-full">
                                 ${getUdiCoinSVG()}
@@ -2515,6 +2686,7 @@
                             </div>
                         </div>
 
+                        <!-- 3 Razones -->
                         <div class="col-span-7 space-y-4">
                             <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-4">
                                 <div class="w-11 h-11 rounded-xl bg-brandGold-400 text-navy-950 flex items-center justify-center text-lg shrink-0 shadow">
@@ -2548,7 +2720,7 @@
                         </div>
                     </div>
 
-                    <div class="px-12 py-3 bg-black/30 border-t border-white/10 flex items-center justify-between text-[11px]">
+                    <div class="px-12 py-3 bg-black/30 border-t border-white/10 flex items-center justify-between text-[11px] relative z-10">
                         <span class="font-semibold text-brandGold-400">${escapeHtml(adv.year)} | Protección de tu dinero</span>
                         <span class="text-slate-300 italic">Cuando tu ahorro crece al ritmo de la inflación, tu futuro deja de perder valor</span>
                     </div>
@@ -2563,8 +2735,13 @@
                 // DIAPOSITIVA 8: CIERRE / GRACIAS
                 `
                 <div class="w-full h-full bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white flex flex-col justify-between relative overflow-hidden">
-                    <div class="absolute -left-24 -top-24 w-96 h-96 rounded-full bg-brandCyan-500/15 blur-2xl"></div>
-                    <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-brandGold-400/10 blur-2xl"></div>
+                    ${theme.closingBg ? `
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('${theme.closingBg}');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-navy-950/90 via-navy-900/85 to-navy-950/90"></div>
+                    ` : `
+                        <div class="absolute -left-24 -top-24 w-96 h-96 rounded-full bg-brandCyan-500/15 blur-2xl"></div>
+                        <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-brandGold-400/10 blur-2xl"></div>
+                    `}
 
                     <div class="flex-1 flex flex-col items-center justify-center text-center px-16 relative z-10">
                         <div class="mb-5 flex items-center justify-center">
@@ -2720,6 +2897,20 @@
                     await document.fonts.ready;
                 }
 
+                // Precargar imágenes del tema visual con CORS para asegurar su captura en PDF
+                const activeTheme = getActiveVisualTheme();
+                const themeUrls = [activeTheme.coverBg, activeTheme.benefitsImg, activeTheme.udiBg, activeTheme.retireCardBg, activeTheme.closingBg].filter(Boolean);
+                if (themeUrls.length) {
+                    statusText.textContent = 'Cargando imágenes editoriales en alta resolución...';
+                    await Promise.all(themeUrls.map(url => new Promise(resolve => {
+                        const img = new Image();
+                        img.crossOrigin = 'anonymous';
+                        img.onload = resolve;
+                        img.onerror = resolve;
+                        img.src = url;
+                    })));
+                }
+
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({
                     orientation: 'landscape',
@@ -2730,6 +2921,7 @@
 
                 const totalSlides = 8;
 
+                // Contenedor fuera de pantalla a escala 1:1 (960x540) para captura exacta
                 staging = document.createElement('div');
                 staging.style.position = 'fixed';
                 staging.style.left = '-9999px';
@@ -2767,21 +2959,6 @@
 
                     await new Promise(r => setTimeout(r, 120));
 
-                    // Medir coordenadas exactas del recuadro clickeable (si es diapositiva de propuesta)
-                    let ctaLinkCoords = null;
-                    const ctaEl = clone.querySelector('[data-cta-option]');
-                    if (ctaEl) {
-                        const slideRect = clone.getBoundingClientRect();
-                        const ctaRect = ctaEl.getBoundingClientRect();
-                        ctaLinkCoords = {
-                            optionIndex: parseInt(ctaEl.getAttribute('data-cta-option'), 10) || 0,
-                            x: ctaRect.left - slideRect.left,
-                            y: ctaRect.top - slideRect.top,
-                            w: ctaRect.width,
-                            h: ctaRect.height
-                        };
-                    }
-
                     const canvas = await html2canvas(clone, {
                         scale: 2,
                         useCORS: true,
@@ -2802,12 +2979,20 @@
                     }
                     pdf.addImage(imgData, 'JPEG', 0, 0, 960, 540);
 
-                    // Incrustar enlace clickeable exacto sobre el recuadro de Aportación Anual
-                    if (ctaLinkCoords && ctaLinkCoords.w > 0 && ctaLinkCoords.h > 0) {
-                        const targetUrl = buildApplicationRedirectUrl(ctaLinkCoords.optionIndex);
-                        pdf.link(ctaLinkCoords.x, ctaLinkCoords.y, ctaLinkCoords.w, ctaLinkCoords.h, {
-                            url: targetUrl
-                        });
+                    // Incrustar hipervínculo interactivo real sobre el recuadro de Aportación Anual (Diapositivas 5, 6 y 7)
+                    if (i >= 5 && i <= 7) {
+                        const ctaEl = clone.querySelector('[data-cta-option]');
+                        if (ctaEl) {
+                            const slideRect = clone.getBoundingClientRect();
+                            const ctaRect = ctaEl.getBoundingClientRect();
+                            const linkX = Math.max(0, ctaRect.left - slideRect.left);
+                            const linkY = Math.max(0, ctaRect.top - slideRect.top);
+                            const linkW = ctaRect.width;
+                            const linkH = ctaRect.height;
+                            const optIndex = parseInt(ctaEl.getAttribute('data-cta-option'), 10) || (i - 5);
+                            const targetUrl = buildApplicationRedirectUrl(optIndex);
+                            pdf.link(linkX, linkY, linkW, linkH, { url: targetUrl });
+                        }
                     }
                 }
 
@@ -2817,7 +3002,7 @@
                     .replace(/\s+/g, '_');
 
                 pdf.save(`Propuesta_Proyecto_Vida_${safeClient}.pdf`);
-                showToast('¡PDF interactivo generado! El recuadro de aportación abre la Solicitud.', 'success');
+                showToast('¡Presentación PDF interactiva generada y descargada!', 'success');
             } catch (error) {
                 console.error('Error exportando PDF:', error);
                 showToast('Ocurrió un error al exportar el PDF. Intenta nuevamente.', 'error');
@@ -2831,28 +3016,22 @@
         }
 
         // =========================================================================
-        // 7. MÓDULO DE SOLICITUD EXPRESS (CUESTIONARIO COMPLETO Y EXPORTACIÓN)
+        // 7. MÓDULO DE SOLICITUD EXPRESS (CUESTIONARIO COMPLETO Y CIERRE)
         // =========================================================================
 
-        /**
-         * Catálogo completo y textual de las preguntas de las secciones IX, X (A-I), XI y XII
-         * de la Solicitud de Seguro de Vida Individual (SMNYL).
-         */
         const QUESTIONNAIRE_SECTIONS = [
             {
                 id: 'sec-ix',
                 title: 'IX. Ocupación, Deportes y Otras Actividades',
-                womenOnly: false,
                 questions: [
-                    { code: 'IX.1', text: '¿Está(n) expuesto(s) a: uso y/o portación de armas de fuego, explosivos, maquinaria pesada, maquinaria ligera de riesgo, sustancias químicas peligrosas, radiaciones, riesgo por altura, alta tensión, material biológico de riesgo o transporte en motocicleta?' },
-                    { code: 'IX.2', text: '¿Practica(n) y/o realiza(n) deportes o aficiones peligrosas como: motociclismo, automovilismo, motonáutica, buceo, equitación, charrería, ala delta, paracaidismo, planeador, tauromaquia o algún otro deporte de riesgo?' },
+                    { code: 'IX.1', text: '¿Está(n) expuesto(s) a uso/portación de armas de fuego, explosivos, maquinaria pesada o ligera de riesgo, sustancias químicas peligrosas, radiaciones, riesgo por altura, alta tensión, material biológico de riesgo o transporte en motocicleta?' },
+                    { code: 'IX.2', text: '¿Practica(n) y/o realiza(n) deportes o aficiones peligrosas (motociclismo, automovilismo, motonáutica, buceo, equitación, charrería, ala delta, paracaidismo, planeador, tauromaquia u otro deporte de riesgo)?' },
                     { code: 'IX.3', text: '¿Vuela(n) en aeronaves que no pertenezcan a líneas comerciales?' }
                 ]
             },
             {
                 id: 'sec-xa',
                 title: 'X. Cuestionario Médico — A. ¿Padece(n) o ha(n) padecido enfermedades?:',
-                womenOnly: false,
                 questions: [
                     { code: 'X.A.1', text: '1. ¿Del corazón y la circulación? (Entre otras: soplo, dolor de pecho o en el tórax, infarto al miocardio, presión arterial alta).' },
                     { code: 'X.A.2', text: '2. ¿Del aparato respiratorio? (Entre otras: bronquitis crónica, asma, tuberculosis, SARS-CoV-2/COVID-19 o enfisema).' },
@@ -2868,8 +3047,7 @@
             },
             {
                 id: 'sec-xbc',
-                title: 'X. B y C. Defectos Visuales/Auditivos y Hospitalizaciones',
-                womenOnly: false,
+                title: 'X. B y C. Sentidos y Hospitalizaciones',
                 questions: [
                     { code: 'X.B', text: 'B) ¿Tiene(n) algún defecto visual o auditivo?' },
                     { code: 'X.C', text: 'C) ¿Alguna vez ha(n) estado hospitalizado(s)?' }
@@ -2878,7 +3056,6 @@
             {
                 id: 'sec-xd',
                 title: 'X. D) Antecedentes patológicos y enfermedades actuales',
-                womenOnly: false,
                 questions: [
                     { code: 'X.D.1', text: '1. ¿Padece(n) actualmente alguna enfermedad, afección o lesión?' },
                     { code: 'X.D.2', text: '2. ¿Está(n) en tratamiento actualmente?' },
@@ -2888,45 +3065,68 @@
                 ]
             },
             {
-                id: 'sec-xef',
-                title: 'X. E y F. Deformidades y Estudios Médicos',
-                womenOnly: false,
+                id: 'sec-xe',
+                title: 'X. E) Integridad Física',
                 questions: [
-                    { code: 'X.E', text: 'E. ¿Le(s) falta algún miembro, parte de él o tiene(n) alguna deformidad?' },
-                    { code: 'X.F.1', text: 'F.1. ¿Alguna vez le(s) han practicado Electrocardiogramas?' },
-                    { code: 'X.F.2', text: 'F.2. ¿Alguna vez le(s) han practicado Pruebas de laboratorio?' },
-                    { code: 'X.F.3', text: 'F.3. ¿Alguna vez le(s) han practicado Radiografías, ultrasonidos o resonancia magnética?' }
+                    { code: 'X.E', text: 'E. ¿Le(s) falta algún miembro, parte de él o tiene(n) alguna deformidad?' }
+                ]
+            },
+            {
+                id: 'sec-xf',
+                title: 'X. F) ¿Alguna vez le(s) han practicado?:',
+                questions: [
+                    { code: 'X.F.1', text: '1. Electrocardiogramas.' },
+                    { code: 'X.F.2', text: '2. Pruebas de laboratorio.' },
+                    { code: 'X.F.3', text: '3. Radiografías, ultrasonidos o resonancia magnética.' }
                 ]
             },
             {
                 id: 'sec-xg',
-                title: 'X. G. Hábitos Toxicológicos',
-                womenOnly: false,
+                title: 'X. G) Hábitos Toxicológicos',
                 questions: [
                     { code: 'X.G.1', text: '1. ¿Fuma?' },
                     { code: 'X.G.2', text: '2. ¿Consume alcohol?' },
                     { code: 'X.G.3', text: '3. ¿Consume drogas?' }
                 ],
-                extraInputs: [
-                    { id: 'med-g-activo', label: 'En caso afirmativo detallar: Clase, cantidad y frecuencia', placeholder: 'Ej. Alcohol social, 2 copas por semana' },
-                    { id: 'med-g-abandono', label: 'Si abandonó algún hábito toxicológico señale: Fecha, clase, cantidad y frecuencia con la que solía consumirlo', placeholder: 'Dejar vacío si no aplica' }
-                ]
+                extraHtml: `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200">
+                        <div>
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-1">En caso afirmativo detallar: Clase, cantidad y frecuencia</label>
+                            <input type="text" id="med-habito-activo" placeholder="Ej. Alcohol social, 2 copas por semana" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-1">Si abandonó algún hábito toxicológico señale fecha, clase, cantidad y frecuencia</label>
+                            <input type="text" id="med-habito-abandonado" placeholder="Opcional si dejó de fumar o consumir" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs outline-none">
+                        </div>
+                    </div>
+                `
             },
             {
                 id: 'sec-xh',
-                title: 'X. H. Solo para solicitantes mujeres a partir de 15 años:',
+                title: 'X. H) Solo para solicitantes mujeres a partir de 15 años:',
                 womenOnly: true,
                 questions: [
-                    { code: 'X.H.1', text: '1. ¿Padece(n) o ha(n) padecido alguna enfermedad o alteración de los ovarios por ejemplo: quistes, tumores, etc.?' },
+                    { code: 'X.H.1', text: '1. ¿Padece(n) o ha(n) padecido alguna enfermedad o alteración de los ovarios (ej. quistes, tumores, etc.)?' },
                     { code: 'X.H.2', text: '2. ¿Padece(n) o ha(n) padecido enfermedades de la matriz como infecciones, úlceras, miomas, etc.?' },
                     { code: 'X.H.3', text: '3. ¿Está(n) embarazada(s)?' },
-                    { code: 'X.H.4', text: '4. ¿Presentó(aron) alguna complicación o enfermedad en el embarazo o en las atenciones obstétricas como preeclampsia, eclampsia, etc.?' }
+                    { code: 'X.H.4', text: '4. ¿Presentó(aron) alguna complicación o enfermedad en el embarazo o en atenciones obstétricas como preeclampsia, eclampsia, etc.?' }
                 ],
-                numericInputs: [
-                    { id: 'med-h-partos', label: '5. Número de Partos (naturales)' },
-                    { id: 'med-h-cesareas', label: '6. Cesáreas' },
-                    { id: 'med-h-abortos', label: '7. Abortos' }
-                ]
+                extraHtml: `
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-200">
+                        <div>
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-1">5. Número de Partos (naturales)</label>
+                            <input type="number" id="med-partos" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-1">6. Cesáreas</label>
+                            <input type="number" id="med-cesareas" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-1">7. Abortos</label>
+                            <input type="number" id="med-abortos" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold outline-none">
+                        </div>
+                    </div>
+                `
             },
             {
                 id: 'sec-xi',
@@ -2940,7 +3140,6 @@
             {
                 id: 'sec-xi-fam',
                 title: 'XI. Historial Médico Familiar',
-                womenOnly: false,
                 questions: [
                     { code: 'XI.1', text: '¿Padecen o han padecido sus ascendientes o descendientes directos de Diabetes, Cáncer, Infarto al miocardio, Epilepsia, Alzheimer y/o Parkinson?' }
                 ]
@@ -2948,319 +3147,166 @@
             {
                 id: 'sec-xii',
                 title: 'XII. Otros Seguros',
-                womenOnly: false,
                 questions: [
-                    { code: 'XII.1', text: '¿Está(n) Asegurado(s) en esta u otras Compañías de Seguros?' },
-                    { code: 'XII.2', text: 'Solo en caso de tener Póliza de Gastos Médicos, ¿ha(n) reclamado algún pago en su Póliza de Gastos Médicos?' },
-                    { code: 'XII.3', text: '¿Está(n) solicitando actualmente otro Seguro de vida?' }
+                    { code: 'XII.1', text: '¿Está(n) asegurado(s) en esta u otras Compañías de Seguros?' },
+                    { code: 'XII.2', text: 'Solo en caso de tener Póliza de Gastos Médicos: ¿ha(n) reclamado algún pago en su Póliza de Gastos Médicos?' },
+                    { code: 'XII.3', text: '¿Está(n) solicitando actualmente otro Seguro de Vida?' }
                 ]
             }
         ];
-
-        function getAllQuestionCodes(includeWomen = true) {
-            const codes = [];
-            QUESTIONNAIRE_SECTIONS.forEach(sec => {
-                if (sec.womenOnly && !includeWomen) return;
-                sec.questions.forEach(q => codes.push(q.code));
-            });
-            return codes;
-        }
 
         function renderFullQuestionnaire() {
             const container = document.getElementById('full-questionnaire-container');
             if (!container) return;
 
             container.innerHTML = QUESTIONNAIRE_SECTIONS.map(sec => `
-                <div id="${sec.id}" data-women-only="${sec.womenOnly ? '1' : '0'}" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-                    <div class="bg-slate-100/90 border-b border-slate-200 px-4 py-2 flex items-center justify-between">
-                        <h4 class="font-display font-extrabold text-[11px] text-navy-900 uppercase tracking-wide">${escapeHtml(sec.title)}</h4>
-                        <span class="text-[10px] font-bold text-slate-500">Sí / No</span>
-                    </div>
-                    <div class="divide-y divide-slate-100">
+                <div id="${sec.id}" data-women-only="${sec.womenOnly ? '1' : '0'}" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <h4 class="font-display font-extrabold text-xs text-navy-900 uppercase tracking-wide border-b border-slate-200 pb-1.5">${escapeHtml(sec.title)}</h4>
+                    <div class="divide-y divide-slate-200/70">
                         ${sec.questions.map(q => {
-                            const radioName = `q-${q.code.replace(/\./g, '_')}`;
+                            const safeName = `q_${q.code.replace(/\./g, '_')}`;
                             return `
-                                <div id="row-${radioName}" class="px-4 py-2.5 flex items-center justify-between gap-3 transition">
-                                    <p class="text-xs text-slate-700 leading-snug font-medium">
-                                        <span class="font-bold text-navy-900 mr-1">[${q.code}]</span>${escapeHtml(q.text)}
+                                <div id="row-${safeName}" class="py-2 flex items-center justify-between gap-3 rounded-lg px-2 transition">
+                                    <p class="text-xs text-slate-700 leading-snug">
+                                        <span class="font-bold text-brandCyan-600 mr-1">[${q.code}]</span>${escapeHtml(q.text)}
                                     </p>
-                                    <div class="flex items-center gap-3 text-xs font-bold shrink-0">
-                                        <label class="inline-flex items-center gap-1 cursor-pointer text-slate-600">
-                                            <input type="radio" name="${radioName}" value="No" checked onchange="onQuestionnaireChange('${radioName}')"> No
-                                        </label>
+                                    <div class="flex items-center gap-3 shrink-0 text-xs font-bold">
                                         <label class="inline-flex items-center gap-1 cursor-pointer text-amber-700">
-                                            <input type="radio" name="${radioName}" value="Sí" onchange="onQuestionnaireChange('${radioName}')"> Sí
+                                            <input type="radio" name="${safeName}" data-qcode="${q.code}" value="Sí" onchange="onQuestionnaireChange()"> Sí
+                                        </label>
+                                        <label class="inline-flex items-center gap-1 cursor-pointer text-slate-600">
+                                            <input type="radio" name="${safeName}" data-qcode="${q.code}" value="No" checked onchange="onQuestionnaireChange()"> No
                                         </label>
                                     </div>
                                 </div>
                             `;
                         }).join('')}
-
-                        ${sec.extraInputs ? `
-                            <div class="px-4 py-3 bg-slate-50/70 space-y-2.5">
-                                ${sec.extraInputs.map(inp => `
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">${escapeHtml(inp.label)}</label>
-                                        <input type="text" id="${inp.id}" placeholder="${escapeHtml(inp.placeholder)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-brandCyan-500">
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
-
-                        ${sec.numericInputs ? `
-                            <div class="px-4 py-3 bg-slate-50/70 grid grid-cols-3 gap-3">
-                                ${sec.numericInputs.map(inp => `
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">${escapeHtml(inp.label)}</label>
-                                        <input type="number" min="0" value="0" id="${inp.id}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center outline-none focus:ring-2 focus:ring-brandCyan-500">
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
                     </div>
+                    ${sec.extraHtml || ''}
                 </div>
             `).join('');
 
             syncGenderSections();
-            toggleHealthDetail();
+            onQuestionnaireChange();
+        }
+
+        function onQuestionnaireChange() {
+            const yesCodes = [];
+            const isWoman = (document.getElementById('sol-sexo')?.value || 'Mujer') === 'Mujer';
+
+            QUESTIONNAIRE_SECTIONS.forEach(sec => {
+                sec.questions.forEach(q => {
+                    const safeName = `q_${q.code.replace(/\./g, '_')}`;
+                    const checked = document.querySelector(`input[name="${safeName}"]:checked`);
+                    const row = document.getElementById(`row-${safeName}`);
+                    const isYes = checked && checked.value === 'Sí';
+                    if (row) {
+                        row.classList.toggle('bg-amber-100/70', isYes);
+                    }
+                    if (isYes && (!sec.womenOnly || isWoman)) {
+                        yesCodes.push(q.code);
+                    }
+                });
+            });
+
+            const wrapper = document.getElementById('med-detalle-wrapper');
+            const badge = document.getElementById('med-yes-codes-badge');
+            if (wrapper && badge) {
+                if (yesCodes.length > 0) {
+                    wrapper.classList.remove('hidden');
+                    badge.textContent = `Afirmativas (${yesCodes.length}): ${yesCodes.join(', ')}`;
+                } else {
+                    wrapper.classList.add('hidden');
+                    badge.textContent = '';
+                }
+            }
+        }
+
+        function markAllHealthNo() {
+            QUESTIONNAIRE_SECTIONS.forEach(sec => {
+                sec.questions.forEach(q => {
+                    const safeName = `q_${q.code.replace(/\./g, '_')}`;
+                    const noInput = document.querySelector(`input[name="${safeName}"][value="No"]`);
+                    if (noInput) noInput.checked = true;
+                });
+            });
+            onQuestionnaireChange();
+            showToast('Todas las preguntas del cuestionario marcadas en "No".', 'info');
         }
 
         function syncGenderSections() {
-            const sexoEl = document.getElementById('sol-sexo');
-            const quickEl = document.getElementById('med-sexo-quick');
-            const gender = sexoEl ? sexoEl.value : 'Mujer';
-            if (quickEl) quickEl.value = gender;
-            const isWoman = gender === 'Mujer';
+            const sexo = document.getElementById('sol-sexo')?.value || 'Mujer';
+            const quick = document.getElementById('med-sexo-quick');
+            if (quick && quick.value !== sexo) quick.value = sexo;
 
+            const isWoman = sexo === 'Mujer';
             document.querySelectorAll('[data-women-only="1"]').forEach(el => {
                 el.classList.toggle('hidden', !isWoman);
             });
-            toggleHealthDetail();
+            onQuestionnaireChange();
         }
 
         function syncGenderFromStep3(val) {
-            const sexoEl = document.getElementById('sol-sexo');
-            if (sexoEl) sexoEl.value = val;
+            const sel = document.getElementById('sol-sexo');
+            if (sel) sel.value = val;
             syncGenderSections();
         }
 
-        function onQuestionnaireChange(radioName) {
-            const row = document.getElementById(`row-${radioName}`);
-            const isYes = getRadioValue(radioName) === 'Sí';
-            if (row) {
-                row.classList.toggle('bg-amber-50/80', isYes);
-            }
-            toggleHealthDetail();
-        }
-
-        function openApplicationModal(optionIndex = 0, externalPayload = null) {
-            const idx = Math.max(0, Math.min(2, parseInt(optionIndex, 10) || 0));
-            const opt = appState.options[idx];
-            const udiBase = externalPayload ? (parseFloat(externalPayload.ub) || 8.95) : (parseFloat(appState.udiBase) || 8.95);
-
-            const annualUdi = externalPayload ? externalPayload.au : opt.annualUdi;
-            const annualMxnRaw = annualUdi * udiBase;
-            const annualMxn = externalPayload ? externalPayload.am : roundToCleanAmount(annualMxnRaw, annualMxnRaw >= 1000 ? 500 : 100);
-            const monthlyMxn = externalPayload ? externalPayload.mm : roundToCleanAmount(annualMxn / 12, (annualMxn / 12) >= 500 ? 50 : 10);
-
-            selectedApplicationContext = {
-                optionIndex: idx,
-                optionTitle: externalPayload ? externalPayload.ot : opt.title,
-                productName: externalPayload ? externalPayload.pn : (opt.productName || 'Objetivo Vida'),
-                clientName: externalPayload ? externalPayload.cn : (appState.clientName || ''),
-                clientGender: externalPayload ? (externalPayload.cg || 'Mujer') : (appState.clientGender || 'Mujer'),
-                ageStart: externalPayload ? externalPayload.as : appState.ageStart,
-                ageRetire: externalPayload ? externalPayload.ar : appState.ageRetire,
-                saUdi: externalPayload ? externalPayload.sa : opt.saUdi,
-                annualUdi,
-                annualMxn,
-                monthlyMxn,
-                extraFirstYearMxn: externalPayload ? externalPayload.ex : opt.extraFirstYearMxn,
-                hasBait: externalPayload ? !!externalPayload.ba : opt.hasBait,
-                hasBit: externalPayload ? !!externalPayload.bi : opt.hasBit,
-                hasBma: externalPayload ? !!externalPayload.bm : opt.hasBma,
-                advisorName: externalPayload ? externalPayload.an : appState.advisor.name,
-                advisorPhone: externalPayload ? externalPayload.ap : appState.advisor.phone
-            };
-
-            const covList = [];
-            if (selectedApplicationContext.hasBait) covList.push('BAIT');
-            if (selectedApplicationContext.hasBit) covList.push('BIT');
-            if (selectedApplicationContext.hasBma) covList.push('BMA');
-
-            document.getElementById('app-selected-summary').innerHTML = `
-                <div>
-                    <p class="text-[10px] uppercase text-brandCyan-400 font-bold">Plan Elegido</p>
-                    <p class="font-display font-extrabold text-sm text-white truncate">${escapeHtml(selectedApplicationContext.productName)}</p>
-                    <p class="text-[10px] text-slate-300 truncate">${escapeHtml(selectedApplicationContext.optionTitle)}</p>
-                </div>
-                <div>
-                    <p class="text-[10px] uppercase text-brandCyan-400 font-bold">Suma Asegurada</p>
-                    <p class="font-display font-extrabold text-sm text-white">${formatNumber(selectedApplicationContext.saUdi)} UDIS</p>
-                    <p class="text-[10px] text-slate-300">Coberturas: ${covList.length ? covList.join(', ') : 'Básica'}</p>
-                </div>
-                <div>
-                    <p class="text-[10px] uppercase text-brandCyan-400 font-bold">Aportación Anual</p>
-                    <p class="font-display font-extrabold text-sm text-brandGold-400">${formatNumber(selectedApplicationContext.annualUdi)} UDIS</p>
-                    <p class="text-[10px] text-slate-200">${formatCurrency(selectedApplicationContext.annualMxn)} MXN / año</p>
-                </div>
-                <div>
-                    <p class="text-[10px] uppercase text-brandCyan-400 font-bold">Equivalente Mensual</p>
-                    <p class="font-display font-extrabold text-sm text-emerald-300">${formatCurrency(selectedApplicationContext.monthlyMxn)} / mes</p>
-                    <p class="text-[10px] text-slate-300">${selectedApplicationContext.extraFirstYearMxn > 0 ? `+ ${formatCurrency(selectedApplicationContext.extraFirstYearMxn)} Año 1` : 'Sin aportación extra'}</p>
-                </div>
-            `;
-
-            // Asegurar que el cuestionario completo esté renderizado
-            if (!document.getElementById('full-questionnaire-container').children.length) {
-                renderFullQuestionnaire();
-            }
-
-            // Cargar borrador previo primero si coincide con el cliente
-            loadApplicationDraftIfMatches(selectedApplicationContext.clientName);
-
-            // Siempre precargar y mantener sincronizados los datos vigentes de la presentación
-            document.getElementById('sol-proyecto').value = selectedApplicationContext.productName || 'Objetivo Vida';
-            document.getElementById('sol-opcion').value = selectedApplicationContext.optionTitle || `Propuesta ${idx + 1}`;
-            document.getElementById('sol-edad').value = selectedApplicationContext.ageStart ? `${selectedApplicationContext.ageStart} años` : '';
-            if (selectedApplicationContext.clientName) {
-                document.getElementById('sol-nombre').value = selectedApplicationContext.clientName;
-            }
-            if (selectedApplicationContext.clientGender) {
-                document.getElementById('sol-sexo').value = selectedApplicationContext.clientGender;
-            }
-            syncGenderSections();
-            syncPaymentAccountLabels();
-
-            renderBeneficiariesList();
-            goToAppStep(1);
-
-            const modal = document.getElementById('application-modal');
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeApplicationModal() {
-            const modal = document.getElementById('application-modal');
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function goToAppStep(stepNum) {
-            currentAppStep = Math.max(1, Math.min(4, stepNum));
-
-            for (let i = 1; i <= 4; i++) {
-                const panel = document.getElementById(`app-step-${i}`);
-                const btn = document.getElementById(`app-step-btn-${i}`);
-                if (i === currentAppStep) {
-                    panel.classList.remove('hidden');
-                    btn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm';
-                    btn.querySelector('span').className = 'w-5 h-5 rounded-full bg-brandCyan-500 text-white flex items-center justify-center text-[10px]';
-                } else {
-                    panel.classList.add('hidden');
-                    btn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-600 border border-slate-200 hover:border-navy-900';
-                    btn.querySelector('span').className = 'w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]';
-                }
-            }
-
-            document.getElementById('btn-app-prev').classList.toggle('hidden', currentAppStep === 1);
-            document.getElementById('btn-app-next').classList.toggle('hidden', currentAppStep === 4);
-            document.getElementById('app-final-actions').classList.toggle('hidden', currentAppStep !== 4);
-        }
-
-        function changeAppStep(delta) {
-            goToAppStep(currentAppStep + delta);
+        function toggleConditionalField(id, show) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden', !show);
         }
 
         function syncPaymentAccountLabels() {
             const tipo = document.getElementById('sol-tipo-tarjeta')?.value || 'Tarjeta de Crédito';
             const lbl = document.getElementById('lbl-sol-numero-cuenta');
-            const inp = document.getElementById('sol-numero-cuenta');
             const wrapVig = document.getElementById('wrap-sol-vigencia');
-            if (!lbl || !inp) return;
+            const inputCuenta = document.getElementById('sol-numero-cuenta');
 
             if (tipo === 'Cuenta CLABE') {
-                lbl.textContent = 'Número de Cuenta CLABE (18 dígitos)';
-                inp.placeholder = '18 dígitos de la cuenta CLABE';
+                if (lbl) lbl.textContent = 'Cuenta CLABE Interbancaria (18 dígitos)';
+                if (inputCuenta) inputCuenta.placeholder = 'Ej. 012180001234567890';
                 if (wrapVig) wrapVig.classList.add('opacity-40');
             } else if (tipo === 'Liga de Pago / Referencia') {
-                lbl.textContent = 'Referencia / Nota de Cobro (opcional)';
-                inp.placeholder = 'Ej. Enviar liga de pago al correo';
+                if (lbl) lbl.textContent = 'Referencia o Notas de Pago (opcional)';
+                if (inputCuenta) inputCuenta.placeholder = 'Se enviará liga oficial al correo';
                 if (wrapVig) wrapVig.classList.add('opacity-40');
             } else {
-                lbl.textContent = 'Número de Tarjeta (16 dígitos) o Token';
-                inp.placeholder = 'Ej. 4152 3138 0000 0000';
+                if (lbl) lbl.textContent = `Número de ${tipo} (16 dígitos)`;
+                if (inputCuenta) inputCuenta.placeholder = 'Ej. 4152 3138 0000 0000';
                 if (wrapVig) wrapVig.classList.remove('opacity-40');
             }
         }
 
-        function toggleConditionalField(elementId, show) {
-            const el = document.getElementById(elementId);
-            if (el) el.classList.toggle('hidden', !show);
-        }
-
-        function getRadioValue(name) {
-            const checked = document.querySelector(`input[name="${name}"]:checked`);
-            return checked ? checked.value : 'No';
-        }
-
-        function setRadioValue(name, val) {
-            const target = document.querySelector(`input[name="${name}"][value="${val}"]`);
-            if (target) target.checked = true;
-        }
-
-        function toggleHealthDetail() {
-            const isWoman = (document.getElementById('sol-sexo')?.value || 'Mujer') === 'Mujer';
-            const yesCodes = [];
-            getAllQuestionCodes(isWoman).forEach(code => {
-                const radioName = `q-${code.replace(/\./g, '_')}`;
-                if (getRadioValue(radioName) === 'Sí') {
-                    yesCodes.push(code);
-                }
-            });
-
-            const badge = document.getElementById('med-yes-codes-badge');
-            if (badge) {
-                badge.textContent = yesCodes.length ? `Marcadas en Sí: ${yesCodes.join(', ')}` : '';
-            }
-            toggleConditionalField('med-detalle-wrapper', yesCodes.length > 0);
-        }
-
-        function markAllHealthNo() {
-            getAllQuestionCodes(true).forEach(code => {
-                const radioName = `q-${code.replace(/\./g, '_')}`;
-                setRadioValue(radioName, 'No');
-                const row = document.getElementById(`row-${radioName}`);
-                if (row) row.classList.remove('bg-amber-50/80');
-            });
-            toggleHealthDetail();
-            showToast('Todas las preguntas del cuestionario marcadas en "No".', 'info');
-        }
-
-        // --- Gestión Dinámica de Beneficiarios ---
-        function renderBeneficiariesList() {
+        function renderBeneficiaries() {
             const list = document.getElementById('beneficiaries-list');
+            if (!list) return;
+
+            if (!appState.beneficiaries.length) {
+                appState.beneficiaries.push({ nombre: '', fechaNacimiento: '', parentesco: 'Cónyuge', porcentaje: 100 });
+            }
+
             list.innerHTML = appState.beneficiaries.map((b, idx) => `
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                     <div class="sm:col-span-5">
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nombre Completo del Beneficiario ${idx + 1}</label>
-                        <input type="text" value="${escapeHtml(b.nombre)}" placeholder="Nombre y apellidos" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold outline-none focus:ring-2 focus:ring-brandCyan-500" oninput="updateBeneficiary(${idx}, 'nombre', this.value)">
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-1">Nombre Completo del Beneficiario ${idx + 1}</label>
+                        <input type="text" value="${escapeHtml(b.nombre)}" oninput="updateBeneficiary(${idx}, 'nombre', this.value)" placeholder="Nombre(s) y Apellidos" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-medium outline-none">
                     </div>
                     <div class="sm:col-span-3">
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Nacimiento</label>
-                        <input type="date" value="${escapeHtml(b.fechaNacimiento)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium outline-none focus:ring-2 focus:ring-brandCyan-500" oninput="updateBeneficiary(${idx}, 'fechaNacimiento', this.value)">
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-1">Fecha de Nacimiento</label>
+                        <input type="date" value="${escapeHtml(b.fechaNacimiento)}" onchange="updateBeneficiary(${idx}, 'fechaNacimiento', this.value)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-medium outline-none">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Parentesco</label>
-                        <input type="text" value="${escapeHtml(b.parentesco)}" placeholder="Ej. Hijo(a)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium outline-none focus:ring-2 focus:ring-brandCyan-500" oninput="updateBeneficiary(${idx}, 'parentesco', this.value)">
+                        <label class="block text-[10px] font-semibold text-slate-600 mb-1">Parentesco</label>
+                        <input type="text" value="${escapeHtml(b.parentesco)}" oninput="updateBeneficiary(${idx}, 'parentesco', this.value)" placeholder="Cónyuge/Hijo" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-medium outline-none">
                     </div>
-                    <div class="sm:col-span-2 flex items-end gap-1.5">
+                    <div class="sm:col-span-2 flex items-center gap-1.5">
                         <div class="flex-1">
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">%</label>
-                            <input type="number" min="1" max="100" value="${b.porcentaje}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center outline-none focus:ring-2 focus:ring-brandCyan-500" oninput="updateBeneficiary(${idx}, 'porcentaje', parseFloat(this.value) || 0)">
+                            <label class="block text-[10px] font-semibold text-slate-600 mb-1">%</label>
+                            <input type="number" min="1" max="100" value="${b.porcentaje}" oninput="updateBeneficiary(${idx}, 'porcentaje', parseFloat(this.value) || 0)" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-center outline-none">
                         </div>
                         ${appState.beneficiaries.length > 1 ? `
-                            <button type="button" onclick="removeBeneficiaryRow(${idx})" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0" title="Eliminar beneficiario">
+                            <button type="button" onclick="removeBeneficiary(${idx})" class="mt-4 w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0" title="Eliminar">
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>
                         ` : ''}
@@ -3268,33 +3314,31 @@
                 </div>
             `).join('');
 
-            updateBeneficiariesTotalBadge();
-        }
-
-        function updateBeneficiary(idx, field, value) {
-            if (!appState.beneficiaries[idx]) return;
-            appState.beneficiaries[idx][field] = value;
-            if (field === 'porcentaje') {
-                updateBeneficiariesTotalBadge();
-            }
+            updateBeneficiariesTotal();
         }
 
         function addBeneficiaryRow() {
             const currentTotal = appState.beneficiaries.reduce((sum, b) => sum + (Number(b.porcentaje) || 0), 0);
             const remaining = Math.max(0, 100 - currentTotal);
             appState.beneficiaries.push({ nombre: '', fechaNacimiento: '', parentesco: 'Hijo(a)', porcentaje: remaining });
-            renderBeneficiariesList();
+            renderBeneficiaries();
         }
 
-        function removeBeneficiaryRow(idx) {
-            if (appState.beneficiaries.length <= 1) return;
+        function updateBeneficiary(idx, field, val) {
+            if (!appState.beneficiaries[idx]) return;
+            appState.beneficiaries[idx][field] = val;
+            if (field === 'porcentaje') updateBeneficiariesTotal();
+        }
+
+        function removeBeneficiary(idx) {
             appState.beneficiaries.splice(idx, 1);
-            renderBeneficiariesList();
+            renderBeneficiaries();
         }
 
-        function updateBeneficiariesTotalBadge() {
+        function updateBeneficiariesTotal() {
             const total = appState.beneficiaries.reduce((sum, b) => sum + (Number(b.porcentaje) || 0), 0);
             const badge = document.getElementById('beneficiaries-total-badge');
+            if (!badge) return;
             badge.textContent = `Total: ${total}%`;
             if (total === 100) {
                 badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
@@ -3303,107 +3347,238 @@
             }
         }
 
-        // --- Recolección, Guardado y Exportación de la Solicitud ---
-        function collectApplicationData() {
-            const isWoman = (document.getElementById('sol-sexo')?.value || 'Mujer') === 'Mujer';
-            const respuestasCuestionario = {};
-            const afirmativas = [];
+        function openApplicationModal(optionIndex = 0, incomingPayload = null) {
+            const opt = appState.options[optionIndex] || appState.options[0];
+            const udiBase = parseFloat(appState.udiBase) || 8.95;
+            const annualMxnRaw = (opt.annualUdi || 0) * udiBase;
+            const annualMxn = incomingPayload?.am ?? roundToCleanAmount(annualMxnRaw, annualMxnRaw >= 1000 ? 500 : 100);
+            const monthlyMxnRaw = annualMxn / 12;
+            const monthlyMxn = incomingPayload?.mm ?? roundToCleanAmount(monthlyMxnRaw, monthlyMxnRaw >= 500 ? 50 : 10);
 
-            QUESTIONNAIRE_SECTIONS.forEach(sec => {
-                if (sec.womenOnly && !isWoman) return;
-                sec.questions.forEach(q => {
-                    const radioName = `q-${q.code.replace(/\./g, '_')}`;
-                    const val = getRadioValue(radioName);
-                    respuestasCuestionario[q.code] = val;
-                    if (val === 'Sí') {
-                        afirmativas.push({ code: q.code, text: q.text });
+            selectedApplicationContext = {
+                optionIndex,
+                optionTitle: incomingPayload?.ot || opt.title,
+                productName: incomingPayload?.pn || opt.productName || 'Objetivo Vida',
+                saUdi: incomingPayload?.sa ?? opt.saUdi ?? 0,
+                annualUdi: incomingPayload?.au ?? opt.annualUdi ?? 0,
+                annualMxn,
+                monthlyMxn,
+                extraFirstYearMxn: incomingPayload?.ex ?? opt.extraFirstYearMxn ?? 0,
+                hasBait: incomingPayload ? !!incomingPayload.ba : !!opt.hasBait,
+                hasBit: incomingPayload ? !!incomingPayload.bi : !!opt.hasBit,
+                hasBma: incomingPayload ? !!incomingPayload.bm : !!opt.hasBma,
+                advisorName: incomingPayload?.an || appState.advisor.name
+            };
+
+            const covs = [
+                selectedApplicationContext.hasBait ? 'BAIT' : null,
+                selectedApplicationContext.hasBit ? 'BIT' : null,
+                selectedApplicationContext.hasBma ? 'BMA' : null
+            ].filter(Boolean).join(', ') || 'Básica';
+
+            document.getElementById('app-selected-summary').innerHTML = `
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-brandCyan-400 font-bold">Plan Elegido</p>
+                    <p class="font-display font-extrabold text-sm text-white">${escapeHtml(selectedApplicationContext.productName)}</p>
+                    <p class="text-[10px] text-slate-300 truncate">${escapeHtml(selectedApplicationContext.optionTitle)}</p>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-brandCyan-400 font-bold">Suma Asegurada</p>
+                    <p class="font-display font-extrabold text-sm text-white">${formatNumber(selectedApplicationContext.saUdi)} UDIS</p>
+                    <p class="text-[10px] text-slate-300">Coberturas: ${covs}</p>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-brandCyan-400 font-bold">Aportación Anual</p>
+                    <p class="font-display font-extrabold text-sm text-brandGold-400">${formatNumber(selectedApplicationContext.annualUdi)} UDIS</p>
+                    <p class="text-[10px] text-slate-300">${formatCurrency(selectedApplicationContext.annualMxn)} MXN / año</p>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-brandCyan-400 font-bold">Equivalente Mensual</p>
+                    <p class="font-display font-extrabold text-sm text-emerald-400">${formatCurrency(selectedApplicationContext.monthlyMxn)} / mes</p>
+                    <p class="text-[10px] text-slate-300">${selectedApplicationContext.extraFirstYearMxn > 0 ? '+ ' + formatCurrency(selectedApplicationContext.extraFirstYearMxn) + ' Año 1' : 'Sin aportación extra'}</p>
+                </div>
+            `;
+
+            // Precargar campos de presentación
+            document.getElementById('sol-proyecto').value = selectedApplicationContext.productName;
+            document.getElementById('sol-opcion').value = selectedApplicationContext.optionTitle;
+            document.getElementById('sol-edad').value = appState.ageStart ? `${appState.ageStart} años` : '';
+            if (!document.getElementById('sol-nombre').value && appState.clientName) {
+                document.getElementById('sol-nombre').value = appState.clientName;
+            }
+            if (appState.clientGender) {
+                document.getElementById('sol-sexo').value = appState.clientGender;
+            }
+
+            syncGenderSections();
+            syncPaymentAccountLabels();
+            renderBeneficiaries();
+            goToAppStep(1);
+
+            document.getElementById('application-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeApplicationModal() {
+            document.getElementById('application-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function goToAppStep(step) {
+            currentAppStep = Math.max(1, Math.min(4, step));
+
+            for (let i = 1; i <= 4; i++) {
+                const panel = document.getElementById(`app-step-${i}`);
+                const btn = document.getElementById(`app-step-btn-${i}`);
+                if (panel) panel.classList.toggle('hidden', i !== currentAppStep);
+                if (btn) {
+                    if (i === currentAppStep) {
+                        btn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm';
+                        const badge = btn.querySelector('span');
+                        if (badge) badge.className = 'w-5 h-5 rounded-full bg-brandCyan-500 text-white flex items-center justify-center text-[10px]';
+                    } else {
+                        btn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-600 border border-slate-200 hover:border-navy-900';
+                        const badge = btn.querySelector('span');
+                        if (badge) badge.className = 'w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]';
                     }
+                }
+            }
+
+            document.getElementById('btn-app-prev')?.classList.toggle('hidden', currentAppStep === 1);
+            document.getElementById('btn-app-next')?.classList.toggle('hidden', currentAppStep === 4);
+            document.getElementById('app-final-actions')?.classList.toggle('hidden', currentAppStep !== 4);
+        }
+
+        function changeAppStep(delta) {
+            goToAppStep(currentAppStep + delta);
+        }
+
+        function collectApplicationData() {
+            const respuestas = {};
+            QUESTIONNAIRE_SECTIONS.forEach(sec => {
+                sec.questions.forEach(q => {
+                    const safeName = `q_${q.code.replace(/\./g, '_')}`;
+                    const checked = document.querySelector(`input[name="${safeName}"]:checked`);
+                    respuestas[q.code] = checked ? checked.value : 'No';
                 });
             });
 
             return {
-                context: {
-                    ...(selectedApplicationContext || {}),
-                    productName: document.getElementById('sol-proyecto').value.trim() || selectedApplicationContext?.productName || '',
-                    optionTitle: document.getElementById('sol-opcion').value.trim() || selectedApplicationContext?.optionTitle || ''
-                },
                 fechaCaptura: new Date().toLocaleDateString('es-MX'),
+                proyecto: document.getElementById('sol-proyecto')?.value || '',
+                opcion: document.getElementById('sol-opcion')?.value || '',
                 solicitante: {
-                    nombre: document.getElementById('sol-nombre').value.trim(),
-                    sexo: document.getElementById('sol-sexo').value,
-                    edad: document.getElementById('sol-edad').value.trim(),
-                    estadoCivil: document.getElementById('sol-estado-civil').value,
-                    email: document.getElementById('sol-email').value.trim(),
-                    celular: document.getElementById('sol-celular').value.trim(),
-                    estatura: document.getElementById('sol-estatura').value.trim(),
-                    peso: document.getElementById('sol-peso').value.trim(),
-                    ocupacion: document.getElementById('sol-ocupacion').value.trim(),
-                    empresa: document.getElementById('sol-empresa').value.trim(),
-                    antiguedad: document.getElementById('sol-antiguedad').value.trim(),
-                    actividadDesc: document.getElementById('sol-actividad-desc').value.trim(),
-                    ingresosAnuales: document.getElementById('sol-ingresos').value.trim(),
-                    origenPatrimonio: document.getElementById('sol-origen-patrimonio').value,
-                    ciudadaniaUs: getRadioValue('sol-us-citizen'),
-                    tinExtranjero: document.getElementById('sol-tin').value.trim(),
-                    esPpe: getRadioValue('sol-ppe'),
-                    ppeDetalle: document.getElementById('sol-ppe-detalle').value.trim()
+                    nombre: document.getElementById('sol-nombre')?.value || '',
+                    sexo: document.getElementById('sol-sexo')?.value || 'Mujer',
+                    edad: document.getElementById('sol-edad')?.value || '',
+                    estadoCivil: document.getElementById('sol-estado-civil')?.value || '',
+                    email: document.getElementById('sol-email')?.value || '',
+                    celular: document.getElementById('sol-celular')?.value || '',
+                    estatura: document.getElementById('sol-estatura')?.value || '',
+                    peso: document.getElementById('sol-peso')?.value || '',
+                    ocupacion: document.getElementById('sol-ocupacion')?.value || '',
+                    empresa: document.getElementById('sol-empresa')?.value || '',
+                    antiguedad: document.getElementById('sol-antiguedad')?.value || '',
+                    actividadDesc: document.getElementById('sol-actividad-desc')?.value || '',
+                    ingresosAnuales: document.getElementById('sol-ingresos')?.value || '',
+                    origenPatrimonio: document.getElementById('sol-origen-patrimonio')?.value || '',
+                    ciudadaniaUs: document.querySelector('input[name="sol-us-citizen"]:checked')?.value || 'No',
+                    tinExtranjero: document.getElementById('sol-tin')?.value || '',
+                    esPpe: document.querySelector('input[name="sol-ppe"]:checked')?.value || 'No',
+                    ppeDetalle: document.getElementById('sol-ppe-detalle')?.value || ''
                 },
                 cobranza: {
-                    conducto: document.getElementById('sol-conducto').value,
-                    formaPago: document.getElementById('sol-forma-pago').value,
-                    diaCobro: document.getElementById('sol-dia-cobro').value,
-                    banco: document.getElementById('sol-banco').value.trim(),
-                    tipoTarjeta: document.getElementById('sol-tipo-tarjeta').value,
-                    numeroCuenta: document.getElementById('sol-numero-cuenta').value.trim(),
-                    vigenciaTarjeta: document.getElementById('sol-vigencia-tarjeta').value.trim(),
-                    titularCuenta: document.getElementById('sol-titular-cuenta').value.trim(),
-                    esquemaFiscal: document.getElementById('sol-fiscal-tipo').value,
-                    regimenFiscal: document.getElementById('sol-regimen').value.trim(),
-                    cpFiscal: document.getElementById('sol-cp-fiscal').value.trim()
+                    conducto: document.getElementById('sol-conducto')?.value || '',
+                    formaPago: document.getElementById('sol-forma-pago')?.value || '',
+                    diaCobro: document.getElementById('sol-dia-cobro')?.value || '',
+                    banco: document.getElementById('sol-banco')?.value || '',
+                    tipoTarjeta: document.getElementById('sol-tipo-tarjeta')?.value || '',
+                    numeroCuenta: document.getElementById('sol-numero-cuenta')?.value || '',
+                    vigenciaTarjeta: document.getElementById('sol-vigencia-tarjeta')?.value || '',
+                    titularCuenta: document.getElementById('sol-titular-cuenta')?.value || '',
+                    esquemaFiscal: document.getElementById('sol-fiscal-tipo')?.value || '',
+                    regimenFiscal: document.getElementById('sol-regimen')?.value || '',
+                    cpFiscal: document.getElementById('sol-cp-fiscal')?.value || ''
                 },
                 salud: {
-                    respuestas: respuestasCuestionario,
-                    afirmativas,
-                    habitoActivoDetalle: document.getElementById('med-g-activo')?.value.trim() || '',
-                    habitoAbandonadoDetalle: document.getElementById('med-g-abandono')?.value.trim() || '',
-                    partos: isWoman ? (document.getElementById('med-h-partos')?.value || '0') : null,
-                    cesareas: isWoman ? (document.getElementById('med-h-cesareas')?.value || '0') : null,
-                    abortos: isWoman ? (document.getElementById('med-h-abortos')?.value || '0') : null,
-                    detalleAfirmativas: document.getElementById('med-detalle-texto').value.trim()
+                    respuestas,
+                    habitoActivoDetalle: document.getElementById('med-habito-activo')?.value || '',
+                    habitoAbandonadoDetalle: document.getElementById('med-habito-abandonado')?.value || '',
+                    partos: document.getElementById('med-partos')?.value || '0',
+                    cesareas: document.getElementById('med-cesareas')?.value || '0',
+                    abortos: document.getElementById('med-abortos')?.value || '0',
+                    detalleAfirmativas: document.getElementById('med-detalle-texto')?.value || ''
                 },
-                beneficiarios: appState.beneficiaries.map(b => ({ ...b })),
+                beneficiarios: appState.beneficiaries,
                 consentimientos: {
-                    mediosElectronicos: document.getElementById('sol-acepta-electronicos').checked,
-                    documentacionPdf: document.getElementById('sol-acepta-pdf').checked
+                    mediosElectronicos: !!document.getElementById('sol-acepta-electronicos')?.checked,
+                    documentacionPdf: !!document.getElementById('sol-acepta-pdf')?.checked
                 }
             };
         }
 
         function saveApplicationDraft() {
             try {
-                const data = collectApplicationData();
-                localStorage.setItem('ep_solicitudDraft', JSON.stringify(data));
-                showToast('Borrador de solicitud guardado en este dispositivo.', 'success');
+                const draft = collectApplicationData();
+                localStorage.setItem('ep_solicitudDraft', JSON.stringify(draft));
+                showToast('Borrador de solicitud guardado en este equipo.', 'success');
             } catch (e) {
-                showToast('No se pudo guardar el borrador.', 'error');
+                showToast('No se pudo guardar el borrador localmente.', 'error');
             }
         }
 
-        /**
-         * Limpia por completo todos los campos del Módulo de Solicitud (Pasos 1 a 4),
-         * elimina el borrador guardado y reinicia el resumen superior para capturar
-         * una solicitud nueva en cualquier momento.
-         */
         function clearApplicationForm() {
-            // 1. Reiniciar contexto y banner superior
+            const textIds = [
+                'sol-proyecto', 'sol-opcion', 'sol-edad', 'sol-nombre', 'sol-email', 'sol-celular',
+                'sol-estatura', 'sol-peso', 'sol-ocupacion', 'sol-empresa', 'sol-antiguedad',
+                'sol-actividad-desc', 'sol-ingresos', 'sol-tin', 'sol-ppe-detalle',
+                'sol-banco', 'sol-numero-cuenta', 'sol-vigencia-tarjeta', 'sol-titular-cuenta',
+                'sol-regimen', 'sol-cp-fiscal', 'med-habito-activo', 'med-habito-abandonado',
+                'med-detalle-texto'
+            ];
+            textIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            const numZeroIds = ['med-partos', 'med-cesareas', 'med-abortos'];
+            numZeroIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '0';
+            });
+
+            const setSelect = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            setSelect('sol-sexo', 'Mujer');
+            setSelect('sol-estado-civil', 'Soltero(a)');
+            setSelect('sol-origen-patrimonio', 'Sueldo / Salario');
+            setSelect('sol-conducto', 'Cargo Automático');
+            setSelect('sol-forma-pago', 'Anual');
+            setSelect('sol-dia-cobro', 'Día 1');
+            setSelect('sol-tipo-tarjeta', 'Tarjeta de Crédito');
+            setSelect('sol-fiscal-tipo', 'No Deducible');
+
+            const usNo = document.querySelector('input[name="sol-us-citizen"][value="No"]');
+            if (usNo) usNo.checked = true;
+            toggleConditionalField('sol-tin-box', false);
+
+            const ppeNo = document.querySelector('input[name="sol-ppe"][value="No"]');
+            if (ppeNo) ppeNo.checked = true;
+            toggleConditionalField('sol-ppe-box', false);
+
+            markAllHealthNo();
+
+            appState.beneficiaries = [{ nombre: '', fechaNacimiento: '', parentesco: 'Cónyuge', porcentaje: 100 }];
+            renderBeneficiaries();
+
+            const chk1 = document.getElementById('sol-acepta-electronicos');
+            const chk2 = document.getElementById('sol-acepta-pdf');
+            if (chk1) chk1.checked = true;
+            if (chk2) chk2.checked = true;
+
             selectedApplicationContext = {
                 optionIndex: 0,
-                optionTitle: '',
-                productName: '',
-                clientName: '',
-                clientGender: 'Mujer',
-                ageStart: '',
-                ageRetire: 65,
+                optionTitle: 'Captura Libre',
+                productName: 'Nueva Solicitud en Blanco',
                 saUdi: 0,
                 annualUdi: 0,
                 annualMxn: 0,
@@ -3412,224 +3587,84 @@
                 hasBait: false,
                 hasBit: false,
                 hasBma: false,
-                advisorName: appState.advisor.name,
-                advisorPhone: appState.advisor.phone
+                advisorName: appState.advisor.name
             };
 
             document.getElementById('app-selected-summary').innerHTML = `
-                <div class="col-span-2 sm:col-span-4 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-file-circle-plus text-brandCyan-400 text-base"></i>
-                        <div>
-                            <p class="font-display font-extrabold text-xs text-white uppercase tracking-wide">Nueva Solicitud en Blanco</p>
-                            <p class="text-[10px] text-slate-300">Captura libre lista para llenar los datos de cualquier cliente y proyecto.</p>
-                        </div>
+                <div class="col-span-2 sm:col-span-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-wider text-brandCyan-400 font-bold">Modo Captura Libre</p>
+                        <p class="font-display font-extrabold text-sm text-white">Nueva Solicitud en Blanco</p>
                     </div>
-                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-brandGold-400 shrink-0">Formulario limpio</span>
+                    <span class="text-[11px] text-slate-300">Campos restablecidos para iniciar una nueva captura</span>
                 </div>
             `;
 
-            // 2. Paso 1: Datos del Proyecto y Solicitante
-            const textIdsStep1 = [
-                'sol-proyecto', 'sol-opcion', 'sol-edad', 'sol-nombre',
-                'sol-email', 'sol-celular', 'sol-estatura', 'sol-peso',
-                'sol-ocupacion', 'sol-empresa', 'sol-antiguedad', 'sol-actividad-desc',
-                'sol-ingresos', 'sol-tin', 'sol-ppe-detalle'
-            ];
-            textIdsStep1.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.value = '';
-            });
-            document.getElementById('sol-sexo').value = 'Mujer';
-            document.getElementById('sol-estado-civil').value = 'Soltero(a)';
-            document.getElementById('sol-origen-patrimonio').value = 'Sueldo / Salario';
-            setRadioValue('sol-us-citizen', 'No');
-            setRadioValue('sol-ppe', 'No');
-            toggleConditionalField('sol-tin-box', false);
-            toggleConditionalField('sol-ppe-box', false);
+            try { localStorage.removeItem('ep_solicitudDraft'); } catch (e) {}
 
-            // 3. Paso 2: Cobranza y Fiscal
-            document.getElementById('sol-conducto').value = 'Cargo Automático';
-            document.getElementById('sol-forma-pago').value = 'Anual';
-            document.getElementById('sol-dia-cobro').value = 'Día 1';
-            document.getElementById('sol-banco').value = '';
-            document.getElementById('sol-tipo-tarjeta').value = 'Tarjeta de Crédito';
-            document.getElementById('sol-numero-cuenta').value = '';
-            document.getElementById('sol-vigencia-tarjeta').value = '';
-            document.getElementById('sol-titular-cuenta').value = '';
-            document.getElementById('sol-fiscal-tipo').value = 'No Deducible';
-            document.getElementById('sol-regimen').value = '';
-            document.getElementById('sol-cp-fiscal').value = '';
-            syncPaymentAccountLabels();
-
-            // 4. Paso 3: Cuestionario Completo (IX, X, XI y XII)
-            getAllQuestionCodes(true).forEach(code => {
-                const radioName = `q-${code.replace(/\./g, '_')}`;
-                setRadioValue(radioName, 'No');
-                const row = document.getElementById(`row-${radioName}`);
-                if (row) row.classList.remove('bg-amber-50/80');
-            });
-            if (document.getElementById('med-g-activo')) document.getElementById('med-g-activo').value = '';
-            if (document.getElementById('med-g-abandono')) document.getElementById('med-g-abandono').value = '';
-            if (document.getElementById('med-h-partos')) document.getElementById('med-h-partos').value = '0';
-            if (document.getElementById('med-h-cesareas')) document.getElementById('med-h-cesareas').value = '0';
-            if (document.getElementById('med-h-abortos')) document.getElementById('med-h-abortos').value = '0';
-            document.getElementById('med-detalle-texto').value = '';
             syncGenderSections();
-            toggleHealthDetail();
-
-            // 5. Paso 4: Beneficiarios y Consentimientos
-            appState.beneficiaries = [
-                { nombre: '', fechaNacimiento: '', parentesco: 'Cónyuge', porcentaje: 100 }
-            ];
-            renderBeneficiariesList();
-            document.getElementById('sol-acepta-electronicos').checked = true;
-            document.getElementById('sol-acepta-pdf').checked = true;
-
-            // 6. Eliminar borrador previo en localStorage y volver al Paso 1
-            try {
-                localStorage.removeItem('ep_solicitudDraft');
-            } catch (e) {}
-
+            syncPaymentAccountLabels();
             goToAppStep(1);
-            showToast('Solicitud limpiada. Lista para capturar un nuevo trámite.', 'info');
+            showToast('Solicitud limpiada. Lista para iniciar una nueva captura.', 'info');
         }
 
-        function loadApplicationDraftIfMatches(clientName) {
-            try {
-                const raw = localStorage.getItem('ep_solicitudDraft');
-                if (!raw) return;
-                const draft = JSON.parse(raw);
-                if (!draft || !draft.solicitante) return;
-                if (clientName && draft.solicitante.nombre && draft.solicitante.nombre.toLowerCase() !== clientName.toLowerCase()) {
-                    return;
-                }
-                const s = draft.solicitante;
-                document.getElementById('sol-nombre').value = s.nombre || clientName || '';
-                if (s.sexo) document.getElementById('sol-sexo').value = s.sexo;
-                document.getElementById('sol-estado-civil').value = s.estadoCivil || 'Soltero(a)';
-                document.getElementById('sol-email').value = s.email || '';
-                document.getElementById('sol-celular').value = s.celular || '';
-                document.getElementById('sol-estatura').value = s.estatura || '';
-                document.getElementById('sol-peso').value = s.peso || '';
-                document.getElementById('sol-ocupacion').value = s.ocupacion || '';
-                document.getElementById('sol-empresa').value = s.empresa || '';
-                document.getElementById('sol-antiguedad').value = s.antiguedad || '';
-                document.getElementById('sol-actividad-desc').value = s.actividadDesc || '';
-                document.getElementById('sol-ingresos').value = s.ingresosAnuales || '';
-                document.getElementById('sol-origen-patrimonio').value = s.origenPatrimonio || 'Sueldo / Salario';
-
-                if (draft.cobranza) {
-                    document.getElementById('sol-conducto').value = draft.cobranza.conducto || 'Cargo Automático';
-                    document.getElementById('sol-forma-pago').value = draft.cobranza.formaPago || 'Anual';
-                    document.getElementById('sol-dia-cobro').value = draft.cobranza.diaCobro || 'Día 1';
-                    document.getElementById('sol-banco').value = draft.cobranza.banco || '';
-                    document.getElementById('sol-tipo-tarjeta').value = draft.cobranza.tipoTarjeta || 'Tarjeta de Crédito';
-                    document.getElementById('sol-numero-cuenta').value = draft.cobranza.numeroCuenta || '';
-                    document.getElementById('sol-vigencia-tarjeta').value = draft.cobranza.vigenciaTarjeta || '';
-                    document.getElementById('sol-titular-cuenta').value = draft.cobranza.titularCuenta || '';
-                    document.getElementById('sol-fiscal-tipo').value = draft.cobranza.esquemaFiscal || 'No Deducible';
-                    document.getElementById('sol-regimen').value = draft.cobranza.regimenFiscal || '';
-                    document.getElementById('sol-cp-fiscal').value = draft.cobranza.cpFiscal || '';
-                }
-                if (draft.salud && draft.salud.respuestas) {
-                    Object.entries(draft.salud.respuestas).forEach(([code, val]) => {
-                        const radioName = `q-${code.replace(/\./g, '_')}`;
-                        setRadioValue(radioName, val);
-                        const row = document.getElementById(`row-${radioName}`);
-                        if (row) row.classList.toggle('bg-amber-50/80', val === 'Sí');
-                    });
-                    if (document.getElementById('med-g-activo')) document.getElementById('med-g-activo').value = draft.salud.habitoActivoDetalle || '';
-                    if (document.getElementById('med-g-abandono')) document.getElementById('med-g-abandono').value = draft.salud.habitoAbandonadoDetalle || '';
-                    if (document.getElementById('med-h-partos') && draft.salud.partos != null) document.getElementById('med-h-partos').value = draft.salud.partos;
-                    if (document.getElementById('med-h-cesareas') && draft.salud.cesareas != null) document.getElementById('med-h-cesareas').value = draft.salud.cesareas;
-                    if (document.getElementById('med-h-abortos') && draft.salud.abortos != null) document.getElementById('med-h-abortos').value = draft.salud.abortos;
-                    document.getElementById('med-detalle-texto').value = draft.salud.detalleAfirmativas || '';
-                    toggleHealthDetail();
-                }
-                if (Array.isArray(draft.beneficiarios) && draft.beneficiarios.length > 0) {
-                    appState.beneficiaries = draft.beneficiarios;
-                }
-            } catch (e) {}
-        }
-
-        function copyApplicationSummary() {
+        async function copyApplicationSummary() {
             const d = collectApplicationData();
-            const ctx = d.context;
-            const benLines = d.beneficiarios
-                .map((b, i) => `  ${i + 1}. ${b.nombre || 'Sin nombre'} (${b.parentesco || '-'}) - ${b.porcentaje}% | Nac: ${b.fechaNacimiento || '-'}`)
-                .join('\n');
+            const ctx = selectedApplicationContext || {};
+            const isWoman = d.solicitante.sexo === 'Mujer';
+            const afirmativas = [];
+            QUESTIONNAIRE_SECTIONS.forEach(sec => {
+                if (sec.womenOnly && !isWoman) return;
+                sec.questions.forEach(q => {
+                    if (d.salud.respuestas[q.code] === 'Sí') afirmativas.push(q.code);
+                });
+            });
 
-            const yesSummary = d.salud.afirmativas.length
-                ? d.salud.afirmativas.map(a => `  • [${a.code}] SÍ`).join('\n')
-                : '  • Todas las preguntas (IX, X, XI y XII) contestadas en NO.';
+            const benefStr = d.beneficiarios.map((b, i) =>
+                `  ${i + 1}. ${b.nombre || 'Sin nombre'} (${b.parentesco || '-'}) - ${b.porcentaje}% [Nac: ${b.fechaNacimiento || '-'}]`
+            ).join('\n');
 
-            const text = [
-                `📋 *SOLICITUD EXPRESS - SEGURO DE VIDA*`,
+            const summary = [
+                `*SOLICITUD EXPRESS - ESTRATEGIA PATRIMONIAL*`,
                 `Fecha: ${d.fechaCaptura}`,
-                ``,
-                `*PROYECTO SELECCIONADO*`,
-                `• Plan / Proyecto: ${ctx.productName || '-'} (${ctx.optionTitle || '-'})`,
-                `• Suma Asegurada: ${formatNumber(ctx.saUdi)} UDIS`,
-                `• Aportación Anual: ${formatNumber(ctx.annualUdi)} UDIS (${formatCurrency(ctx.annualMxn)} MXN)`,
-                `• Equivalente Mensual: ${formatCurrency(ctx.monthlyMxn)} MXN`,
+                `Plan: ${d.proyecto || ctx.productName || '-'} (${d.opcion || ctx.optionTitle || '-'})`,
+                `Suma Asegurada: ${formatNumber(ctx.saUdi)} UDIS | Aportación: ${formatNumber(ctx.annualUdi)} UDIS (${formatCurrency(ctx.annualMxn)} MXN)`,
                 ``,
                 `*I. SOLICITANTE*`,
-                `• Nombre: ${d.solicitante.nombre || '-'} | Edad: ${d.solicitante.edad || '-'} | Sexo: ${d.solicitante.sexo}`,
-                `• Estado Civil: ${d.solicitante.estadoCivil}`,
-                `• Correo: ${d.solicitante.email || '-'} | Cel: ${d.solicitante.celular || '-'}`,
-                `• Estatura/Peso: ${d.solicitante.estatura || '-'} cm / ${d.solicitante.peso || '-'} kg`,
-                `• Ocupación: ${d.solicitante.ocupacion || '-'} (${d.solicitante.empresa || '-'})`,
-                `• Actividad: ${d.solicitante.actividadDesc || '-'}`,
-                `• Ingresos Anuales: ${d.solicitante.ingresosAnuales ? formatCurrency(d.solicitante.ingresosAnuales) : '-'} (${d.solicitante.origenPatrimonio})`,
-                `• Ciudadanía/Res. Extranjera: ${d.solicitante.ciudadaniaUs} ${d.solicitante.tinExtranjero ? `(${d.solicitante.tinExtranjero})` : ''}`,
-                `• PPE: ${d.solicitante.esPpe} ${d.solicitante.ppeDetalle ? `(${d.solicitante.ppeDetalle})` : ''}`,
+                `Nombre: ${d.solicitante.nombre || '-'} | Sexo: ${d.solicitante.sexo} | Edad: ${d.solicitante.edad || '-'}`,
+                `Estado Civil: ${d.solicitante.estadoCivil} | Estatura/Peso: ${d.solicitante.estatura || '-'}cm / ${d.solicitante.peso || '-'}kg`,
+                `Correo: ${d.solicitante.email || '-'} | Cel: ${d.solicitante.celular || '-'}`,
+                `Ocupación: ${d.solicitante.ocupacion || '-'} | Empresa: ${d.solicitante.empresa || '-'} (${d.solicitante.antiguedad || '-'})`,
+                `Ingresos Anuales: ${d.solicitante.ingresosAnuales ? formatCurrency(d.solicitante.ingresosAnuales) : '-'} | Origen: ${d.solicitante.origenPatrimonio}`,
+                `Ciudadanía US/Ext: ${d.solicitante.ciudadaniaUs} | PPE: ${d.solicitante.esPpe}`,
                 ``,
-                `*II. COBRANZA Y FISCAL*`,
-                `• Conducto: ${d.cobranza.conducto} | Forma: ${d.cobranza.formaPago} | Día: ${d.cobranza.diaCobro}`,
-                `• Banco: ${d.cobranza.banco || '-'} (${d.cobranza.tipoTarjeta})`,
-                `• Tarjeta / CLABE: ${d.cobranza.numeroCuenta || '-'}${d.cobranza.vigenciaTarjeta ? ` | Vig: ${d.cobranza.vigenciaTarjeta}` : ''}`,
-                d.cobranza.titularCuenta ? `• Titular Cuenta: ${d.cobranza.titularCuenta}` : null,
-                `• Esquema Fiscal: ${d.cobranza.esquemaFiscal} ${d.cobranza.regimenFiscal ? `| Régimen: ${d.cobranza.regimenFiscal}` : ''}`,
+                `*II. CUESTIONARIO DE SALUD Y RIESGO*`,
+                `Respuestas en SÍ: ${afirmativas.length ? afirmativas.join(', ') : 'Ninguna (Todo en NO)'}`,
+                d.salud.detalleAfirmativas ? `Detalle: ${d.salud.detalleAfirmativas}` : '',
                 ``,
-                `*III. CUESTIONARIO COMPLETO (IX, X, XI y XII)*`,
-                yesSummary,
-                d.salud.habitoActivoDetalle ? `• Hábitos (activos): ${d.salud.habitoActivoDetalle}` : null,
-                d.salud.habitoAbandonadoDetalle ? `• Hábitos (abandonados): ${d.salud.habitoAbandonadoDetalle}` : null,
-                d.solicitante.sexo === 'Mujer' ? `• Obstetricia: Partos ${d.salud.partos}, Cesáreas ${d.salud.cesareas}, Abortos ${d.salud.abortos}` : null,
-                d.salud.detalleAfirmativas ? `• Detalles afirmativas: ${d.salud.detalleAfirmativas}` : null,
+                `*III. COBRANZA Y FISCAL*`,
+                `Conducto: ${d.cobranza.conducto} | Forma: ${d.cobranza.formaPago} | Día: ${d.cobranza.diaCobro}`,
+                `Banco: ${d.cobranza.banco || '-'} | Medio: ${d.cobranza.tipoTarjeta}`,
+                `Cuenta/Tarjeta: ${d.cobranza.numeroCuenta || '-'} | Vigencia: ${d.cobranza.vigenciaTarjeta || '-'}`,
+                `Titular: ${d.cobranza.titularCuenta || d.solicitante.nombre || '-'}`,
+                `Fiscal: ${d.cobranza.esquemaFiscal} | Régimen: ${d.cobranza.regimenFiscal || '-'} | CP: ${d.cobranza.cpFiscal || '-'}`,
                 ``,
                 `*IV. BENEFICIARIOS*`,
-                benLines,
-                ``,
-                `*CONSENTIMIENTOS:* Medios Electrónicos: ${d.consentimientos.mediosElectronicos ? 'Sí' : 'No'} | Póliza PDF: ${d.consentimientos.documentacionPdf ? 'Sí' : 'No'}`
+                benefStr
             ].filter(Boolean).join('\n');
 
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
             try {
-                document.execCommand('copy');
-                showToast('Resumen copiado al portapapeles. Listo para pegar en WhatsApp.', 'success');
-            } catch (err) {
-                showToast('No se pudo copiar automáticamente.', 'error');
+                await navigator.clipboard.writeText(summary);
+                showToast('¡Resumen copiado al portapapeles para WhatsApp!', 'success');
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente. Usa Descargar Solicitud PDF.', 'error');
             }
-            document.body.removeChild(ta);
         }
 
         function exportApplicationPDF() {
-            const totalPct = appState.beneficiaries.reduce((sum, b) => sum + (Number(b.porcentaje) || 0), 0);
-            if (totalPct !== 100) {
-                showToast(`Los porcentajes de beneficiarios suman ${totalPct}%. Ajústalos a 100% antes de exportar.`, 'error');
-                return;
-            }
-
             try {
                 const d = collectApplicationData();
-                const ctx = d.context;
+                const ctx = selectedApplicationContext || {};
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'letter' });
 
@@ -3682,7 +3717,7 @@
 
                 // Bloque Plan Seleccionado
                 drawSectionTitle('PROPUESTA SELECCIONADA (DATOS DE LA PRESENTACIÓN)');
-                drawKeyVal('Proyecto / Plan', `${ctx.productName || 'Objetivo Vida'} (${ctx.optionTitle || ''})`);
+                drawKeyVal('Proyecto / Plan', `${d.proyecto || ctx.productName || 'Objetivo Vida'} (${d.opcion || ctx.optionTitle || ''})`);
                 y += 14;
                 drawKeyVal('Suma Asegurada', `${formatNumber(ctx.saUdi)} UDIS`, 44);
                 drawKeyVal('Aportación Anual', `${formatNumber(ctx.annualUdi)} UDIS (${formatCurrency(ctx.annualMxn)} MXN)`, 270);
@@ -3716,27 +3751,9 @@
                 drawKeyVal('PPE', `${d.solicitante.esPpe}${d.solicitante.ppeDetalle ? ' (' + d.solicitante.ppeDetalle + ')' : ''}`, 330);
                 y += 22;
 
-                // Bloque II. Cobranza
-                drawSectionTitle('II. INFORMACIÓN DE COBRANZA Y FISCAL');
-                drawKeyVal('Conducto', d.cobranza.conducto, 44);
-                drawKeyVal('Forma de Pago', d.cobranza.formaPago, 240);
-                drawKeyVal('Día de Cobro', d.cobranza.diaCobro, 410);
-                y += 14;
-                drawKeyVal('Banco', d.cobranza.banco, 44);
-                drawKeyVal('Medio de Pago', d.cobranza.tipoTarjeta, 240);
-                y += 14;
-                drawKeyVal('Tarjeta / CLABE', d.cobranza.numeroCuenta || '-', 44);
-                drawKeyVal('Vigencia', d.cobranza.vigenciaTarjeta || '-', 310);
-                y += 14;
-                drawKeyVal('Titular Cuenta', d.cobranza.titularCuenta || d.solicitante.nombre || '-', 44);
-                y += 14;
-                drawKeyVal('Esquema Fiscal', d.cobranza.esquemaFiscal, 44);
-                drawKeyVal('Régimen / CP', `${d.cobranza.regimenFiscal || '-'} / ${d.cobranza.cpFiscal || '-'}`, 240);
-                y += 22;
-
-                // Bloque III. Cuestionario Completo (todas las preguntas sin omisión)
+                // Bloque II. Cuestionario Completo
                 const isWoman = d.solicitante.sexo === 'Mujer';
-                drawSectionTitle('III. CUESTIONARIO COMPLETO DE RIESGO, MÉDICO Y OTROS SEGUROS');
+                drawSectionTitle('II. CUESTIONARIO COMPLETO DE RIESGO, MÉDICO Y OTROS SEGUROS');
 
                 QUESTIONNAIRE_SECTIONS.forEach(sec => {
                     if (sec.womenOnly && !isWoman) return;
@@ -3801,6 +3818,24 @@
                     doc.text(wrapped, 44, y);
                     y += wrapped.length * 11 + 10;
                 }
+
+                // Bloque III. Cobranza
+                drawSectionTitle('III. INFORMACIÓN DE COBRANZA Y FISCAL');
+                drawKeyVal('Conducto', d.cobranza.conducto, 44);
+                drawKeyVal('Forma de Pago', d.cobranza.formaPago, 240);
+                drawKeyVal('Día de Cobro', d.cobranza.diaCobro, 410);
+                y += 14;
+                drawKeyVal('Banco', d.cobranza.banco, 44);
+                drawKeyVal('Medio de Pago', d.cobranza.tipoTarjeta, 240);
+                y += 14;
+                drawKeyVal('Tarjeta / CLABE', d.cobranza.numeroCuenta || '-', 44);
+                drawKeyVal('Vigencia', d.cobranza.vigenciaTarjeta || '-', 310);
+                y += 14;
+                drawKeyVal('Titular Cuenta', d.cobranza.titularCuenta || d.solicitante.nombre || '-', 44);
+                y += 14;
+                drawKeyVal('Esquema Fiscal', d.cobranza.esquemaFiscal, 44);
+                drawKeyVal('Régimen / CP', `${d.cobranza.regimenFiscal || '-'} / ${d.cobranza.cpFiscal || '-'}`, 240);
+                y += 22;
 
                 // Bloque IV. Beneficiarios
                 drawSectionTitle('IV. DESIGNACIÓN DE BENEFICIARIOS');
