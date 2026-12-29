@@ -198,11 +198,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Edad 10 Años</label>
-                            <input type="number" id="input-age-mid" min="20" max="85" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateGlobalState()">
+                            <input type="number" id="input-age-mid" min="20" max="95" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateGlobalState()">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Edad Retiro</label>
-                            <input type="number" id="input-age-retire" min="30" max="99" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateGlobalState()">
+                            <input type="number" id="input-age-retire" min="25" max="105" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateGlobalState()">
                         </div>
                     </div>
 
@@ -325,7 +325,14 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Año Póliza (10 Años)</label>
-                        <input type="number" id="opt-mid-year" min="1" max="70" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateActiveOptionFromInputs()">
+                        <input type="number" id="opt-mid-year" min="1" max="85" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateActiveOptionFromInputs()">
+                    </div>
+                    <div class="col-span-2 bg-brandCyan-500/5 border border-brandCyan-500/25 rounded-xl p-2.5 flex items-center justify-between gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-navy-900 leading-tight">Edad de Retiro (Años)</label>
+                            <span class="text-[10px] text-slate-500">Editable incluso mayor a 65 años</span>
+                        </div>
+                        <input type="number" id="opt-age-retire" min="25" max="105" class="w-24 px-3 py-1.5 rounded-lg border border-brandCyan-500/40 bg-white text-sm font-extrabold text-navy-900 text-center focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateRetireAgeFromOptionPanel(this.value)">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fondo Retiro (UDIS)</label>
@@ -333,7 +340,7 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Año Póliza (Retiro)</label>
-                        <input type="number" id="opt-retire-year" min="1" max="70" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateActiveOptionFromInputs()">
+                        <input type="number" id="opt-retire-year" min="1" max="85" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-brandCyan-500 outline-none" oninput="updateActiveOptionFromInputs()">
                     </div>
                 </div>
 
@@ -1217,6 +1224,12 @@
                 if (parsed.ageStart && activeOptionIndex === 0) {
                     appState.ageStart = parsed.ageStart;
                     appState.ageMid = parsed.ageStart + 10;
+                    // Si el cliente tiene una edad donde 10 años supera los 65 (ej. 61 años),
+                    // ajustar automáticamente una edad de retiro posterior a los 10 años
+                    if (parsed.productType !== 'imagina_ser' && appState.ageRetire <= appState.ageMid) {
+                        const maxRowAge = parsed.rows.length ? parsed.rows[parsed.rows.length - 1].age : 99;
+                        appState.ageRetire = Math.min(maxRowAge, parsed.ageStart + 20);
+                    }
                 }
 
                 if (parsed.productType === 'imagina_ser' && (activeOptionIndex === 0 || appState.ageRetire === 65)) {
@@ -1606,6 +1619,8 @@
             document.getElementById('input-age-start').value = appState.ageStart;
             document.getElementById('input-age-mid').value = appState.ageMid;
             document.getElementById('input-age-retire').value = appState.ageRetire;
+            const optAgeRetireEl = document.getElementById('opt-age-retire');
+            if (optAgeRetireEl) optAgeRetireEl.value = appState.ageRetire;
             document.getElementById('input-udi-base').value = appState.udiBase;
             document.getElementById('input-udi-growth').value = appState.udiGrowthRate;
             updateVisualThemeButtons();
@@ -1698,30 +1713,36 @@
             setVal('opt-extra-mxn', opt.extraFirstYearMxn);
             setChk('opt-show-vitalicia', opt.showRentaVitalicia);
             setVal('opt-renta-udi', opt.rentaMensualUdi || 0);
+            setVal('opt-age-retire', appState.ageRetire);
             setChk('opt-has-bait', opt.hasBait);
             setChk('opt-has-bit', opt.hasBit);
             setChk('opt-has-bma', opt.hasBma);
 
+            // Actualizar estado de sincronización y botón Jalar datos del PDF
             const dot = document.getElementById('opt-sync-dot');
             const status = document.getElementById('opt-sync-status');
             const btnPull = document.getElementById('btn-pull-opt-pdf');
 
-            if (dot && status && btnPull) {
-                if (opt.pdfData) {
-                    btnPull.disabled = false;
-                    if (opt.isManualOverride) {
-                        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
-                        status.textContent = 'Editado manual (PDF disponible)';
-                    } else {
-                        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
-                        status.textContent = 'Sincronizado con PDF';
-                    }
+            if (opt.pdfData) {
+                if (btnPull) btnPull.disabled = false;
+                if (opt.isManualOverride) {
+                    if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+                    if (status) status.textContent = 'Editado manual (PDF disponible)';
                 } else {
-                    btnPull.disabled = true;
-                    dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0';
-                    status.textContent = opt.isManualOverride ? 'Editado manual (sin PDF)' : 'Sin PDF cargado';
+                    if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+                    if (status) status.textContent = 'Sincronizado con PDF';
                 }
+            } else {
+                if (btnPull) btnPull.disabled = true;
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0';
+                if (status) status.textContent = opt.isManualOverride ? 'Editado manual (sin PDF)' : 'Sin PDF cargado';
             }
+        }
+
+        function updateRetireAgeFromOptionPanel(val) {
+            const globalInput = document.getElementById('input-age-retire');
+            if (globalInput) globalInput.value = val;
+            updateGlobalState();
         }
 
         function updateGlobalState() {
@@ -1733,6 +1754,10 @@
             appState.ageStart = parseInt(document.getElementById('input-age-start')?.value, 10) || 0;
             appState.ageMid = parseInt(document.getElementById('input-age-mid')?.value, 10) || 0;
             appState.ageRetire = parseInt(document.getElementById('input-age-retire')?.value, 10) || 0;
+            const optAgeRetireEl = document.getElementById('opt-age-retire');
+            if (optAgeRetireEl && document.activeElement !== optAgeRetireEl) {
+                optAgeRetireEl.value = document.getElementById('input-age-retire')?.value || '';
+            }
             appState.udiBase = parseFloat(document.getElementById('input-udi-base')?.value) || 8.95;
             appState.udiGrowthRate = parseFloat(document.getElementById('input-udi-growth')?.value) || 4.5;
 
@@ -1776,14 +1801,29 @@
 
                 if (updateRetire && appState.ageRetire >= 18) {
                     if (rows) {
-                        const retireRow = rows.find(r => r.age === appState.ageRetire) ||
-                            rows.reduce((prev, curr) =>
+                        const maxRow = rows.reduce((prev, curr) => (curr.age > prev.age ? curr : prev), rows[0]);
+                        const exactRow = rows.find(r => r.age === appState.ageRetire);
+
+                        if (exactRow) {
+                            opt.retireFundUdi = exactRow.fondoObjetivo;
+                            opt.retirePolicyYear = exactRow.year;
+                        } else if (appState.ageRetire > maxRow.age) {
+                            // Si el usuario elige una edad mayor al límite de la tabla PDF,
+                            // conservar el último fondo disponible y proyectar el año póliza real a futuro
+                            opt.retireFundUdi = maxRow.fondoObjetivo;
+                            opt.retirePolicyYear = validStart
+                                ? (appState.ageRetire - appState.ageStart) + 1
+                                : maxRow.year + (appState.ageRetire - maxRow.age);
+                        } else {
+                            const closestRow = rows.reduce((prev, curr) =>
                                 Math.abs(curr.age - appState.ageRetire) < Math.abs(prev.age - appState.ageRetire) ? curr : prev
                             );
-                        if (retireRow) {
-                            opt.retireFundUdi = retireRow.fondoObjetivo;
-                            opt.retirePolicyYear = retireRow.year;
+                            if (closestRow) {
+                                opt.retireFundUdi = closestRow.fondoObjetivo;
+                                opt.retirePolicyYear = closestRow.year;
+                            }
                         }
+
                         if (opt.pdfData && opt.pdfData.productType === 'imagina_ser') {
                             const reachesAge64 = rows.some(r => r.age === 64) && appState.ageRetire === 64;
                             opt.showRentaVitalicia = Boolean(
